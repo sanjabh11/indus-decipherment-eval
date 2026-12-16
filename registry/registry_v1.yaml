@@ -1,0 +1,56 @@
+registry_id: indus-decipherment-eval
+registry_version: 0.1.0-synthetic-milestone
+immutable_after_preregistration: true
+seed: 42
+scope:
+  isolated_synthetic_only: true
+  real_corpora_allowed: false
+  published_keys_allowed: false
+  external_adapters_allowed: false
+case_order:
+  - planted_cipher_positive
+  - synthetic_sigil_negative
+  - heraldic_negative
+  - within_shuffle_negative
+splits:
+  folds: 3
+  grouping_priority:
+    - mould_family_id
+    - site
+  exact_text_deduplication: true
+  quarantine_incomplete: true
+  fail_closed_on_explicit_fold_leakage: true
+statistics:
+  shuffle_draws: 64
+  shuffle_within_text_only: true
+  shuffle_pvalue_correction: plus_one
+  order_score: mean_bigram_negative_log_likelihood_bits
+  order_advantage: null_mean_nll_minus_observed_nll
+  key_induction:
+    algorithm: deterministic_simulated_annealing_frequency_seeded
+    iterations: 4800
+    initial_temperature: 0.35
+    final_temperature: 0.02
+  key_stability:
+    primary: exact_sign_token_agreement
+    comparison_domain: signs_observed_in_both_folds
+    label_identity: canonical_synthetic_tokens_no_permutation_alignment
+    partition_ari_nmi: excluded_for_injective_keys_singleton_partition_degenerate
+thresholds:
+  positive_power:
+    min_token_coverage: 0.90
+    min_order_advantage_bits: 0.35
+    max_shuffle_pvalue: 0.05
+    min_cross_fold_key_agreement: 0.55
+  negative_specificity:
+    must_fail_at_least_one_positive_gate: true
+    max_cross_fold_key_agreement_for_negative_pass: 0.55
+audit_card:
+  formats:
+    - markdown
+    - html
+    - json
+  include_registry_sha256: true
+  include_seed: true
+  exclude_wall_clock_timestamps: true
+  exclude_absolute_paths: true

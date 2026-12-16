@@ -1,0 +1,35 @@
+[[invariant]]
+id = "INV-01"
+name = "No cross-fold leakage"
+statement = "No exact text hash, mould family, or leakage group may appear in more than one evaluation fold; violations abort before scoring."
+enforcement = "runtime_oracle"
+checker = "tests/test_leakage.py"
+status = "enforced"
+workstream = "synthetic-milestone"
+
+[[invariant]]
+id = "INV-02"
+name = "Incomplete faces are quarantined"
+statement = "Records marked incomplete or containing lacunae are excluded from primary scoring and counted in quarantine metadata."
+enforcement = "runtime_oracle"
+checker = "tests/test_schema.py"
+status = "enforced"
+workstream = "synthetic-milestone"
+
+[[invariant]]
+id = "INV-03"
+name = "Synthetic audit is byte-reproducible"
+statement = "For fixed code, registry, and seed, repeated synthetic audit runs produce identical audit-card bytes and bundle hashes independent of output directory."
+enforcement = "property_test"
+checker = "tests/test_determinism.py"
+status = "enforced"
+workstream = "synthetic-milestone"
+
+[[invariant]]
+id = "INV-04"
+name = "Closed-world synthetic scope"
+statement = "The synthetic milestone performs no network access, external adapter discovery, real corpus ingestion, or published-key scoring."
+enforcement = "ci_gate"
+checker = "tests/test_scope.py"
+status = "enforced"
+workstream = "synthetic-milestone"
