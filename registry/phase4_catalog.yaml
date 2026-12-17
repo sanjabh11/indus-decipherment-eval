@@ -1,0 +1,119 @@
+version: "4.0-preflight"
+status: pre_empirical_preflight_locked
+parent_protocol:
+  path: registry/registry_v3.yaml
+  sha256: e1a3692ee44e4461f8d86f6feb82f7e05d8528b4a2e7be5dd7ee368527b8d22e
+provenance_anchors:
+  github_release: v0.2.0
+  github_commit: d1ad3c78d11c07aa1a7229283bd52a351e4c9284
+  zenodo_v020_doi: "10.5281/zenodo.25331629"
+  swh_v020_rev: "swh:1:rev:d1ad3c78d11c07aa1a7229283bd52a351e4c9284"
+  osf_stage1_id: zgh5m
+  osf_stage1_doi: "10.17605/OSF.IO/ZGH5M"
+  osf_stage1_registered_utc: "2026-12-17T15:39Z"
+required_gates:
+  - authorization
+  - rights
+  - pinned_source
+  - independent_review
+  - lineage_preflight
+  - sufficient_groups
+max_vendored_file_mb: 20
+indus_gate:
+  status: frozen_pre_empirical
+  ingested: false
+  forbidden_unverified_corpora:
+    - M77
+    - ICIT
+    - ECIT
+    - CISI
+    - mayig
+tier2_corpora:
+  - corpus_id: ud_sanskrit_vedic
+    upstream_source: "github:UniversalDependencies/UD_Sanskrit-Vedic"
+    typology: early_indo_aryan_morphological
+    role: oracle_positive
+    spdx: CC-BY-SA-4.0
+    format: conllu
+    wave: 1
+    structural_only: false
+    pin_ref: null
+    status: preflight_cleared_pending_pin
+    gates:
+      authorization: true
+      rights: true
+      pinned_source: false
+      independent_review: true
+      lineage_preflight: false
+      sufficient_groups: false
+  - corpus_id: ud_akkadian_riao
+    upstream_source: "github:UniversalDependencies/UD_Akkadian-RIAO"
+    typology: cuneiform_east_semitic
+    role: oracle_positive
+    spdx: CC-BY-SA-3.0
+    format: conllu
+    wave: 1
+    structural_only: false
+    pin_ref: null
+    status: preflight_cleared_pending_pin
+    gates:
+      authorization: true
+      rights: true
+      pinned_source: false
+      independent_review: true
+      lineage_preflight: false
+      sufficient_groups: false
+  - corpus_id: list_v1_2_latin
+    upstream_source: "zenodo:10.5281/zenodo.10473706"
+    etl_source: "github:sdam-au/LI_ETL"
+    typology: latin_epigraphic_inscriptions
+    role: oracle_positive
+    spdx: CC-BY-4.0
+    format: parquet
+    wave: 2
+    structural_only: false
+    pin_ref: "md5:4339d3f0f0fb2219331e96c30e9d575a"
+    status: preflight_conditional_size_guard
+    size_guard_note: "Upstream LIST_v1-2.parquet is 110 MB; requires bounded subset <= 20 MB."
+    gates:
+      authorization: true
+      rights: true
+      pinned_source: true
+      independent_review: true
+      lineage_preflight: false
+      sufficient_groups: false
+  - corpus_id: igcyr_v0_3_greek
+    upstream_source: "unibo:10.6092/UNIBO/IGCYRGVCYR"
+    typology: greek_epigraphic_epidoc
+    role: epigraphic_greek_blocked
+    spdx: CC-BY-NC-4.0
+    format: epidoc_xml
+    wave: blocked
+    structural_only: false
+    pin_ref: null
+    status: preflight_blocked
+    block_reason: noncommercial_license_forbidden
+    gates:
+      authorization: false
+      rights: false
+      pinned_source: false
+      independent_review: true
+      lineage_preflight: false
+      sufficient_groups: false
+  - corpus_id: proto_elamite_cdli
+    upstream_source: "github:cdli-gh/proto-elamite_data"
+    typology: undeciphered_proto_elamite_structural_only
+    role: undeciphered_structural_only
+    spdx: CC-BY-4.0
+    format: cdli_atf
+    wave: 2
+    structural_only: true
+    pin_ref: null
+    status: preflight_conditional_structural_only
+    gates:
+      authorization: true
+      rights: true
+      pinned_source: false
+      independent_review: true
+      lineage_preflight: false
+      sufficient_groups: false
