@@ -1,0 +1,32 @@
+version: 3
+status: local_synthetic_candidate
+independent_preregistration: false
+empirical_access: forbidden
+seed: 42
+primary: joint_fixed_key_full_and_mixed_clean
+generator: {alphabet: 32, width: 8, linked_probability: 0.75, transition: "(3*x+1)%32", wrong: rotate_one_within_eight}
+sampling: {reference: 2048, tuning: 256, canonical_groups: 256, trials: 1000, development_seed_start: 100000, joint_power_lower_95_min: 0.9}
+target:
+  unit: legible_signs_per_line_proxy
+  source: "Mahadevan 1977 section 13.1, 13372/3573. Yadav et al 2010 PMC2841631. Whole texts 2906."
+  synthetic_probabilities_percent: [6, 17, 27, 20, 15, 9, 4, 2]
+  lengths: [1,2,3,4,5,6,7,8]
+  mean: 3.74
+  evaluation_counts: [15,44,69,51,39,23,10,5]
+  sampling: largest_remainder_then_replenish_unique_within_length
+noise: {percent: [0,25,50,75], method: replace_equal_length_reference_only}
+primary_gate:
+  estimand: mean_group_comparator_minus_candidate_bits_per_token
+  lower_bca_strictly_above: 0.25
+  min_exact_order_advantage: 0.35
+  bca: {level: 0.95, draws: 4096, jackknife: group, ties: midpoint, quantiles: linear}
+  insufficient: {min_groups: 32, degenerate: inconclusive, undefined: null}
+  online: {alpha: 0.05, weights: "1/(i*(i+1))", conditional_mean_null_max: 0.25, floor: 0.000001, bets: [0.125,0.25,0.5,0.75,1], joint_first_min_e: 40}
+  submission: freeze_before_fresh_groups_no_adaptive_reuse
+  standalone_negative_controls: [matched_wrong, sigil, heraldic, shuffle, decoy]
+  attacks: {families: [sigil, shuffle], fixed_nested_claim_order: [10,100,1000], tuning_only: true, correction: online_eBH_per_family, reset_between_budgets: false}
+  sparse_boundary: {length: 1, noise: 75, verdict: inconclusive}
+secondary: [nsb_bigram_gain_bits, kl_reference_forward_reverse_bits, blind_gain, reading_delta, exact_sign_agreement]
+diagnostic_only: [ipa, synthetic_allograph, conditional_mutual_information]
+sensitivity: {lengths: [3,5,8], noise: [0,50,75], alpha: [0.05,0.1,0.2], variance_estimate: false}
+future_ur_iii: {execution: blocked, target: same_blind_prefix_schedule, required: [authorization, rights, pinned_source, independent_review, lineage_preflight, sufficient_groups]}
