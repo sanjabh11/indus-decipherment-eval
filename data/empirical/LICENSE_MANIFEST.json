@@ -3,7 +3,7 @@
     {
       "attribution": "CDLI / MTAAC Gold Corpus (CC0-1.0)",
       "corpus_id": "ur3_mtaac_manual",
-      "file_count": 372,
+      "file_count": 371,
       "files": {
         "LICENSE": {
           "bytes": 7058,
@@ -1864,11 +1864,6 @@
           "bytes": 1011,
           "sha256": "5c8d111341641228579861f85b3a814602439365f675f98970c8227372db1261",
           "source_path": "morph/to_dict/P480078.conll"
-        },
-        "reduce-to-first.sh": {
-          "bytes": 399,
-          "sha256": "60ca66268808d74a828cacce79484ba6cbcd2a513af31858976e873503d14a73",
-          "source_path": "morph/to_dict/reduce-to-first.sh"
         }
       },
       "license_source": "LICENSE",
@@ -1876,7 +1871,7 @@
       "repo": "cdli-gh/mtaac_gold_corpus",
       "spdx": "CC0-1.0",
       "status": "ingested",
-      "total_data_bytes": 656009,
+      "total_data_bytes": 655610,
       "typology": "Bronze-Age logo-syllabic (Sumerian Ur III administrative)",
       "url": "https://github.com/cdli-gh/mtaac_gold_corpus/tree/66e0643efd230401210e27db353ebb6d7228b1bb"
     },

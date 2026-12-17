@@ -1,0 +1,24 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.11"
+      - name: Install locked dependencies
+        run: uv sync --frozen
+      - name: Lint (ruff)
+        run: uv run --offline --frozen ruff check .
+      - name: Type check (mypy)
+        run: uv run --offline --frozen mypy src/
+      - name: Empirical & license gate
+        run: uv run --offline --frozen python -m indus_eval.empirical.cli gate
+      - name: Test suite & branch coverage
+        run: uv run --offline --frozen pytest --cov=indus_eval --cov-branch --cov-fail-under=85
