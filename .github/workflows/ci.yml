@@ -2,6 +2,8 @@ name: CI
 
 on:
   push:
+    branches:
+      - main
   pull_request:
 
 jobs:
@@ -20,5 +22,7 @@ jobs:
         run: uv run --offline --frozen mypy src/
       - name: Empirical & license gate
         run: uv run --offline --frozen python -m indus_eval.empirical.cli gate
+      - name: Phase 4 preflight gate
+        run: uv run --offline --frozen python -m indus_eval.phase4.cli preflight
       - name: Test suite & branch coverage
         run: uv run --offline --frozen pytest --cov=indus_eval --cov-branch --cov-fail-under=85

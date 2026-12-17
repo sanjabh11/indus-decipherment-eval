@@ -1,5 +1,7 @@
 # indus-decipherment-eval
 
+[![CI](https://github.com/sanjabh11/indus-decipherment-eval/actions/workflows/ci.yml/badge.svg)](https://github.com/sanjayb/indus-decipherment-eval/actions/workflows/ci.yml)
+
 Deterministic, offline-first **pre-registered neutral referee** for evaluating computational script-decipherment claims, designed to contrast independent, fail-closed verification against self-graded proponent pipelines.
 
 ## Installation & Quick Verification
