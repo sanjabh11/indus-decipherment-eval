@@ -35,8 +35,10 @@ def test_live_phase4_preflight_passes_and_blocks_igcyr() -> None:
     assert "igcyr_v0_3_greek" in receipt["blocked_corpora"]
 
     by_id = {c["corpus_id"]: c for c in receipt["corpora"]}
-    assert by_id["ud_sanskrit_vedic"]["status"] == "preflight_cleared_pending_pin"
-    assert by_id["ud_akkadian_riao"]["status"] == "preflight_cleared_pending_pin"
+    assert by_id["ud_sanskrit_vedic"]["status"] == "ingested"
+    assert by_id["ud_sanskrit_vedic"]["gates_passed"] == 6
+    assert by_id["ud_akkadian_riao"]["status"] == "ingested"
+    assert by_id["ud_akkadian_riao"]["gates_passed"] == 6
     assert by_id["list_v1_2_latin"]["status"] == "preflight_conditional_size_guard"
     assert by_id["proto_elamite_cdli"]["structural_only"] is True
     assert by_id["igcyr_v0_3_greek"]["status"] == "preflight_blocked"

@@ -1,5 +1,5 @@
-version: "4.0-preflight"
-status: pre_empirical_preflight_locked
+version: "4.0-wave1"
+status: wave1_ingested_wave2_pending
 parent_protocol:
   path: registry/registry_v3.yaml
   sha256: e1a3692ee44e4461f8d86f6feb82f7e05d8528b4a2e7be5dd7ee368527b8d22e
@@ -37,15 +37,17 @@ tier2_corpora:
     format: conllu
     wave: 1
     structural_only: false
-    pin_ref: null
-    status: preflight_cleared_pending_pin
+    pin_ref: "git:3ce6c31c379d4fc65a4f5073d126b1b24b45dadf"
+    vendored_splits: ["dev", "test"]
+    excluded_note: "sa_vedic-ud-train.conllu (23 MB) excluded by <= 20 MiB vendored file guard."
+    status: ingested
     gates:
       authorization: true
       rights: true
-      pinned_source: false
+      pinned_source: true
       independent_review: true
-      lineage_preflight: false
-      sufficient_groups: false
+      lineage_preflight: true
+      sufficient_groups: true
   - corpus_id: ud_akkadian_riao
     upstream_source: "github:UniversalDependencies/UD_Akkadian-RIAO"
     typology: cuneiform_east_semitic
@@ -54,15 +56,16 @@ tier2_corpora:
     format: conllu
     wave: 1
     structural_only: false
-    pin_ref: null
-    status: preflight_cleared_pending_pin
+    pin_ref: "git:e430fa2af76c53adc495951db1219fe489671420"
+    vendored_splits: ["test"]
+    status: ingested
     gates:
       authorization: true
       rights: true
-      pinned_source: false
+      pinned_source: true
       independent_review: true
-      lineage_preflight: false
-      sufficient_groups: false
+      lineage_preflight: true
+      sufficient_groups: true
   - corpus_id: list_v1_2_latin
     upstream_source: "zenodo:10.5281/zenodo.10473706"
     etl_source: "github:sdam-au/LI_ETL"

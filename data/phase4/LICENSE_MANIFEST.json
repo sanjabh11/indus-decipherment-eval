@@ -1,0 +1,36 @@
+{
+  "corpora": [
+    {
+      "commit_sha": "3ce6c31c379d4fc65a4f5073d126b1b24b45dadf",
+      "corpus_id": "ud_sanskrit_vedic",
+      "files": {
+        "sa_vedic-ud-dev.conllu": {
+          "bytes": 3484944,
+          "sha256": "f103e93cea236173afe93652c1ed251bc1dd2716c230ab95eab31a8090527871"
+        },
+        "sa_vedic-ud-test.conllu": {
+          "bytes": 3035277,
+          "sha256": "242546c3d6709c7c30d9c443039eb1483bc6d8f45b4873f821b60c19756cce43"
+        }
+      },
+      "spdx": "CC-BY-SA-4.0",
+      "status": "ingested",
+      "upstream_repo": "UniversalDependencies/UD_Sanskrit-Vedic"
+    },
+    {
+      "commit_sha": "e430fa2af76c53adc495951db1219fe489671420",
+      "corpus_id": "ud_akkadian_riao",
+      "files": {
+        "akk_riao-ud-test.conllu": {
+          "bytes": 1963723,
+          "sha256": "e0f1c0c51f96fe63971e282c3aac126f1d51ba5de5dd5e19f3ab9064445af307"
+        }
+      },
+      "spdx": "CC-BY-SA-3.0",
+      "status": "ingested",
+      "upstream_repo": "UniversalDependencies/UD_Akkadian-RIAO"
+    }
+  ],
+  "version": "4.0-wave1",
+  "zero_nc_verified": true
+}
