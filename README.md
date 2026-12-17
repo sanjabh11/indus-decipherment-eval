@@ -40,4 +40,4 @@ In accordance with JOSS transparency norms, the human maintainer owns the archit
 
 - **Zero Indus Script Scoring:** No Indus corpora (`M77`, `ICIT`, `ECIT`, `CISI`) or published Indus decipherment keys have been ingested or scored.
 - **Oracle Calibration Only:** Empirical positives establish harness sensitivity on known languages; they do not demonstrate blind decipherment of an undeciphered script.
-- **Pending External Artifacts:** Tier-2 corpora in `registry/corpus_catalog_v3b.yaml` are declarative stubs only; `v0.2.0` is archived on Zenodo (DOI: `10.5281/zenodo.25331629`), while Software Heritage (`SWHID`) indexing and OSF Stage 1 preregistration remain pending.
+- **Pending External Artifacts:** Tier-2 corpora in `registry/corpus_catalog_v3b.yaml` are declarative stubs only; `v0.2.0` is archived on Zenodo (DOI: `10.5281/zenodo.25331629`) and Software Heritage (`swh:1:rev:d1ad3c78d11c07aa1a7229283bd52a351e4c9284`, dir `swh:1:dir:fdb1833e6e610a77bb385f43eb476aabc65bc5e2`, visit `2026-12-17T14:07:45Z`), while OSF Stage 1 preregistration remains pending.

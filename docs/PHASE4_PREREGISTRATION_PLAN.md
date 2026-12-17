@@ -13,6 +13,8 @@ Phase 4 operates strictly under the frozen statistical rules of `registry/regist
 | `v3` `audit-calibration-v3 --full-grid --search-sweep --diagnostics --seed 42` | `55eece7d965e294fa32de551cdcc970a42ca7809300a4b802cf8b9acc1237125` |
 | `3B` `audit-empirical --seed 42` | `6898fbe711e91016b507d30cd0f28cdcaeeae52f437e3e5b900c6c6c36cd9ff0` |
 | `data/empirical/LICENSE_MANIFEST.json` | `a96e1222e4ef218716f8dc0266c17b46f9c0044e35604c052cc9c57a474dc546` |
+| Zenodo `v0.2.0` DOI | `10.5281/zenodo.25331629` |
+| Software Heritage `v0.2.0` SWHID | `swh:1:rev:d1ad3c78d11c07aa1a7229283bd52a351e4c9284` (dir `swh:1:dir:fdb1833e6e610a77bb385f43eb476aabc65bc5e2`, snapshot `swh:1:snp:63a2c02e375c0b22de54b37405ecbcd0d249a53e`, `2026-12-17T14:07:45Z`) |
 
 Completed `v0.2.0` empirical runs (`ur3_mtaac_manual`, `ur3_mtaac_etcsri`, `egyptian_pc`, `classical_chinese_kyoto`, `japanese_pud`) establish **calibration sensitivity and decoy rejection only**. They do not constitute blind decipherment or Phase 4 confirmatory results.
 
@@ -57,4 +59,4 @@ No Indus corpus (`M77`, `ICIT`, `ECIT`, `CISI`, `mayig`) or published Indus deci
 - **Real Indus Data & Keys:** `M77`, `ICIT`, `ECIT`, `CISI`, `mayig`, and all published Indus decipherment claims remain **NOT VERIFIED** and uningested.
 - **Tier-2 Corpora:** All five entries in `registry/corpus_catalog_v3b.yaml` remain uningested stubs (**NOT VERIFIED**).
 - **Blocked Controls:** `cattle_brands` remains `preflight_blocked` due to missing GitHub `LICENSE` (**NOT VERIFIED**).
-- **External Archival IDs:** Zenodo DOI, Software Heritage `SWHID`, and OSF registration timestamps remain **NOT VERIFIED** in-repo unless explicitly supplied by the operator.
+- **External Preregistration IDs:** `v0.2.0` Zenodo DOI (`10.5281/zenodo.25331629`) and Software Heritage `SWHID` (`swh:1:rev:d1ad3c78d11c07aa1a7229283bd52a351e4c9284`, snapshot `swh:1:snp:63a2c02e375c0b22de54b37405ecbcd0d249a53e`, archived `2026-12-17T14:07:45Z`) are verified; OSF Stage 1 registration and PCI RR submission timestamps remain **NOT VERIFIED** / pending.

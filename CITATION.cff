@@ -7,6 +7,13 @@ doi: "10.5281/zenodo.25331629"
 date-released: "2026-12-17"
 license: MIT
 repository-code: "https://github.com/sanjabh11/indus-decipherment-eval"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25331629"
+    description: "Zenodo archive for v0.2.0"
+  - type: swh
+    value: "swh:1:rev:d1ad3c78d11c07aa1a7229283bd52a351e4c9284"
+    description: "Software Heritage revision SWHID for v0.2.0 (dir swh:1:dir:fdb1833e6e610a77bb385f43eb476aabc65bc5e2, snapshot swh:1:snp:63a2c02e375c0b22de54b37405ecbcd0d249a53e, 2026-12-17T14:07:45Z)"
 abstract: >-
   Deterministic, offline-first evaluation harness for testing computational
   decipherment claims under clustered BCa intervals, bounded-mean betting
