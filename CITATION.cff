@@ -3,6 +3,7 @@ title: "indus-decipherment-eval: Pre-Registered Neutral Referee Harness for Scri
 message: "If you use this software or empirical calibration suite, please cite it as below."
 type: software
 version: "0.2.0"
+doi: "10.5281/zenodo.25331629"
 date-released: "2026-12-17"
 license: MIT
 repository-code: "https://github.com/sanjabh11/indus-decipherment-eval"

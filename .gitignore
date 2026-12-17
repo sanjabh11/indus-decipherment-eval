@@ -16,3 +16,11 @@ artifacts/
 
 # OS noise
 .DS_Store
+
+# Defense-in-depth secrets & local DB exclusions
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.sqlite
