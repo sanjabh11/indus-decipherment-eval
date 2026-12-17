@@ -1,0 +1,57 @@
+version: "3b"
+status: local_empirical_calibration
+parent_protocol:
+  path: registry/registry_v3.yaml
+  sha256: e1a3692ee44e4461f8d86f6feb82f7e05d8528b4a2e7be5dd7ee368527b8d22e
+seed: 42
+empirical_gate:
+  lower_bca_strictly_above: 0.25
+  min_exact_order_advantage: 0.35
+  joint_first_min_e: 40
+  min_groups: 32
+  online_alpha: 0.05
+  online_weights: "1/(i*(i+1))"
+  search_budgets: [10, 100, 1000]
+  target_lengths: [1, 2, 3, 4, 5, 6, 7, 8]
+  target_probabilities_percent: [6, 17, 27, 20, 15, 9, 4, 2]
+  target_mean: 3.74
+  noise_percent: [0, 25, 50, 75]
+  post_hoc_tuning: forbidden
+  vocabulary_policy: full_reference_fitted_no_top31_collapse
+corpora:
+  ur3_mtaac_manual:
+    role: oracle_positive
+    typology: bronze_age_logo_syllabic
+    spdx: CC0-1.0
+    format: cdli_conll
+  ur3_mtaac_etcsri:
+    role: oracle_positive_secondary
+    typology: bronze_age_logo_syllabic_royal
+    spdx: CC0-1.0
+    format: cdli_conll
+  egyptian_pc:
+    role: oracle_positive
+    typology: afro_asiatic_hieroglyphic_consonantal
+    spdx: CC-BY-SA-4.0
+    format: conllu
+  classical_chinese_kyoto:
+    role: oracle_positive
+    typology: unspaced_pure_logographic
+    spdx: CC-BY-SA-4.0
+    format: conllu
+  japanese_pud:
+    role: cross_language_unrelated_decoy
+    typology: unrelated_language_decoy
+    spdx: CC-BY-SA-3.0
+    format: conllu
+  cattle_brands:
+    role: non_linguistic_ownership_control
+    typology: non_linguistic_marks
+    status: preflight_blocked_missing_github_license
+future_ur_iii_unlock_gates:
+  - authorization
+  - rights
+  - pinned_source
+  - independent_review
+  - lineage_preflight
+  - sufficient_groups

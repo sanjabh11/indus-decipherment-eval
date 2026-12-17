@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+title: "indus-decipherment-eval: Pre-Registered Neutral Referee Harness for Script-Decipherment Claims"
+message: "If you use this software or empirical calibration suite, please cite it as below."
+type: software
+version: "0.3.1-3b"
+date-released: "2026-12-17"
+license: MIT
+repository-code: "https://github.com/indus-decipherment-eval/indus-decipherment-eval"
+abstract: >-
+  Deterministic, offline-first evaluation harness for testing computational
+  decipherment claims under clustered BCa intervals, bounded-mean betting
+  e-processes, online e-BH, and zero-leakage multi-database empirical controls.
+keywords:
+  - computational epigraphy
+  - decipherment evaluation
+  - e-values
+  - registered report
+  - croissant
+  - epidoc

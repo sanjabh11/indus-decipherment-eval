@@ -1,0 +1,28 @@
+version: "3b-catalog"
+status: declarative_stubs_zero_ingestion
+tier2_databases:
+  - corpus_id: ud_sanskrit_vedic
+    repo: UniversalDependencies/UD_Sanskrit-Vedic
+    typology: early_indo_aryan_morphological
+    format: conllu
+    status: stub_not_ingested
+  - corpus_id: ud_akkadian_riao
+    repo: UniversalDependencies/UD_Akkadian-RIAO
+    typology: cuneiform_east_semitic
+    format: conllu
+    status: stub_not_ingested
+  - corpus_id: list_v1_2_latin
+    repo: Epigraphy/LIST
+    typology: latin_epigraphic_inscriptions
+    format: csv_epidoc
+    status: stub_not_ingested
+  - corpus_id: igcyr_v0_3_greek
+    repo: IGCyr/IGCyr
+    typology: greek_epigraphic_epidoc
+    format: epidoc_xml
+    status: stub_not_ingested
+  - corpus_id: proto_elamite_cdli
+    repo: cdli-gh/proto-elamite_data
+    typology: undeciphered_proto_elamite_structural_only
+    format: cdli_atf_conll
+    status: stub_not_ingested
