@@ -1,0 +1,7 @@
+Creative Commons Attribution 4.0 International (CC-BY-4.0)
+
+Source: Latin Inscriptions in Space and Time (LIST) v1.2
+DOI: 10.5281/zenodo.10473706
+Upstream file: LIST_v1-2.parquet (md5:4339d3f0f0fb2219331e96c30e9d575a)
+Subset: deterministic seed-42 bounded sample (2,500 conservative epigraphic
+inscriptions, >= 3 alphabetic tokens, grouped by archaeological findspot).

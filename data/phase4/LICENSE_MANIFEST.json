@@ -29,8 +29,21 @@
       "spdx": "CC-BY-SA-3.0",
       "status": "ingested",
       "upstream_repo": "UniversalDependencies/UD_Akkadian-RIAO"
+    },
+    {
+      "corpus_id": "list_v1_2_latin",
+      "files": {
+        "list_v1_2_subset.jsonl": {
+          "bytes": 485011,
+          "sha256": "5a0945a2c7d62706e745cdde64c037d68065ec738f775b66161f9c984a1fb4b5"
+        }
+      },
+      "spdx": "CC-BY-4.0",
+      "status": "ingested",
+      "upstream_md5": "4339d3f0f0fb2219331e96c30e9d575a",
+      "upstream_source": "zenodo:10.5281/zenodo.10473706"
     }
   ],
-  "version": "4.0-wave1",
+  "version": "4.0-wave2",
   "zero_nc_verified": true
 }

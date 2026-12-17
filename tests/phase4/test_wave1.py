@@ -6,9 +6,30 @@ import json
 from pathlib import Path
 
 from indus_eval.empirical.engine import transitive_split
-from indus_eval.phase4.parsers import load_phase4_corpus, parse_phase4_conllu
+from indus_eval.phase4.parsers import load_phase4_corpus, parse_phase4_conllu, parse_phase4_jsonl
 from indus_eval.phase4.preflight import PHASE4_DATA_DIR, REG_DIR, sha256_bytes
 from indus_eval.phase4.runner import run_phase4_wave1
+
+
+def test_phase4_jsonl_zero_extra_field_leakage(tmp_path: Path) -> None:
+    p1 = tmp_path / "base.jsonl"
+    p2 = tmp_path / "mut.jsonl"
+    row = {"doc_id": "Italia::Roma", "line_id": "1", "tokens": ["dis", "manibus", "sacrum"]}
+    p1.write_text(json.dumps(row) + "\n", encoding="utf-8")
+    p2.write_text(
+        json.dumps(
+            {
+                "doc_id": "Italia::Roma",
+                "line_id": "1",
+                "tokens": ["dis", "manibus", "sacrum"],
+                "translation": "LEAKED",
+                "editorial_note": "LEAKED",
+            }
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    assert parse_phase4_jsonl(p1, "list_v1_2_latin") == parse_phase4_jsonl(p2, "list_v1_2_latin")
 
 
 def test_phase4_conllu_zero_annotation_leakage_and_mwt(tmp_path: Path) -> None:

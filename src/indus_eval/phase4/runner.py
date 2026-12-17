@@ -77,7 +77,10 @@ def run_phase4_wave1(
             attacks[cid] = run_empirical_search_overfit(part, vocab, seed=seed)
 
     card: dict[str, Any] = {
-        "scope": "Phase 4 Wave 1 blind Tier-2 calibration (frozen v3 rules; zero Indus scoring).",
+        "scope": (
+            "Phase 4 blind Tier-2 calibration (Wave 1 + Wave 2; "
+            "frozen v3 rules; zero Indus scoring)."
+        ),
         "seed": seed,
         "preflight": preflight,
         "empirical": empirical_results,
@@ -89,7 +92,7 @@ def run_phase4_wave1(
     }
     csv_text, tex_text = build_ladder_tables({"empirical": empirical_results})
     md_lines = [
-        "# Phase 4 Wave 1 Blind Calibration",
+        "# Phase 4 Blind Tier-2 Calibration (Wave 1 + Wave 2)",
         "",
         card["scope"],
         "",

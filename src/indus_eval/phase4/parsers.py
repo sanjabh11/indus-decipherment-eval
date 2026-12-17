@@ -113,6 +113,30 @@ def parse_phase4_conllu(path: Path, corpus_id: str) -> tuple[EmpiricalRecord, ..
     return tuple(records)
 
 
+def parse_phase4_jsonl(path: Path, corpus_id: str) -> tuple[EmpiricalRecord, ...]:
+    """Parse a Phase 4 JSONL corpus using strictly doc_id, line_id, and tokens."""
+    import json
+
+    records: list[EmpiricalRecord] = []
+    for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
+        line = raw.strip()
+        if not line:
+            continue
+        obj = json.loads(line)
+        toks = tuple(str(t) for t in obj.get("tokens", []) if str(t))
+        if not toks:
+            continue
+        records.append(
+            EmpiricalRecord(
+                corpus_id=corpus_id,
+                doc_id=str(obj["doc_id"]),
+                line_id=str(obj["line_id"]),
+                tokens=toks,
+            )
+        )
+    return tuple(records)
+
+
 def load_phase4_corpus(corpus_id: str, data_dir: Path) -> tuple[EmpiricalRecord, ...]:
     """Load all deterministic files for a single vendored Phase 4 corpus."""
     corpus_dir = data_dir / corpus_id
@@ -124,4 +148,6 @@ def load_phase4_corpus(corpus_id: str, data_dir: Path) -> tuple[EmpiricalRecord,
             continue
         if path.suffix == ".conllu":
             records.extend(parse_phase4_conllu(path, corpus_id))
+        elif path.suffix == ".jsonl":
+            records.extend(parse_phase4_jsonl(path, corpus_id))
     return tuple(records)

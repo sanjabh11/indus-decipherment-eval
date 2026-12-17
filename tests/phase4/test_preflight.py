@@ -39,8 +39,10 @@ def test_live_phase4_preflight_passes_and_blocks_igcyr() -> None:
     assert by_id["ud_sanskrit_vedic"]["gates_passed"] == 6
     assert by_id["ud_akkadian_riao"]["status"] == "ingested"
     assert by_id["ud_akkadian_riao"]["gates_passed"] == 6
-    assert by_id["list_v1_2_latin"]["status"] == "preflight_conditional_size_guard"
+    assert by_id["list_v1_2_latin"]["status"] == "ingested"
+    assert by_id["list_v1_2_latin"]["gates_passed"] == 6
     assert by_id["proto_elamite_cdli"]["structural_only"] is True
+    assert by_id["proto_elamite_cdli"]["status"] == "preflight_blocked"
     assert by_id["igcyr_v0_3_greek"]["status"] == "preflight_blocked"
 
 
