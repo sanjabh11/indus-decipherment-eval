@@ -1,45 +1,45 @@
 % ALP 2027 @ ACL Kyoto — Short Resource Paper (4 pages main body + unlimited Limitations/Ethics/References)
+% Official ACL style (acl-org/acl-style-files @ d5adc823ff0f80f98c80405ca0ab66c68e684409)
 % Toggle \reviewmodetrue for double-blind submission; set \reviewmodefalse for camera-ready.
 \newif\ifreviewmode
 \reviewmodetrue
 
-\documentclass[11pt,letterpaper,twocolumn]{article}
-\usepackage[margin=0.95in,columnsep=0.25in]{geometry}
+\documentclass[11pt]{article}
+\ifreviewmode
+  \usepackage[review]{acl}
+\else
+  \usepackage{acl}
+\fi
 \usepackage{times}
 \usepackage{latexsym}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{microtype}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{graphicx}
-\usepackage{microtype}
-\usepackage[hidelinks]{hyperref}
-\usepackage[round]{natbib}
-
-\setlength{\parskip}{0pt}
-\setlength{\parindent}{1em}
 
 \title{A Pre-Registered, Fail-Closed Neutral Referee Harness for\\Computational Script-Decipherment Claims}
 
 \ifreviewmode
-  \author{Anonymous Submission\\
-  \small Double-blind review build (code and Stage 1 pre-registration provided in anonymous supplement)}
+  \author{Anonymous ACL submission}
 \else
-  \author{Sanjay Bhargava\\
-  \small Independent Researcher, Dharamshala, India\\
-  \small \texttt{https://github.com/sanjabh11/indus-decipherment-eval}}
+  \author{Sanjay Bhargava \\
+    Independent Researcher, Dharamshala, India \\
+    \texttt{https://github.com/sanjabh11/indus-decipherment-eval}}
 \fi
-\date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-Computational claims about undeciphered short-inscription scripts—most visibly the Indus Valley script—are routinely evaluated on proponent-selected corpora, tuned post hoc across candidate sign-to-sound keys, and reported without independent multiplicity control. We present an offline-first, deterministic evaluation harness that separates a frozen confirmatory referee from exploratory search. The harness enforces transitive source-group clustering prior to length truncation or noise injection, full reference-fitted vocabularies, group-clustered BCa intervals, exact within-line order advantage, bounded-mean betting e-processes under online e-BH, and a six-gate rights and anti-NonCommercial preflight. Following Stage 1 pre-registration, we execute blind Tier-2 calibration under locked thresholds (zero post-hoc tuning) across Vedic Sanskrit, Neo-Assyrian Akkadian, and a bounded subset of Latin epigraphy (\textsc{LIST} v1.2). The referee cleanly separates known positives from cross-language decoys and adversarial swap-search attacks, abstains fail-closed when transitive epigraphic clustering leaves fewer than 32 evaluation groups (Akkadian RIAO, Ur~III ETSCRI, Pre-Coptic Egyptian, Classical Chinese), and blocks non-compliant corpora prior to ingestion (IGCyr on \texttt{CC-BY-NC-4.0}; \texttt{proto-elamite\_data} on glyph-only \texttt{.eps} files). No Indus script corpus or published decipherment key has been ingested or scored.
+Computational claims about undeciphered short-inscription scripts---most visibly the Indus Valley script---are routinely evaluated on proponent-selected corpora, tuned post hoc across candidate sign-to-sound keys, and reported without independent multiplicity control. We present an offline-first, deterministic evaluation harness that separates a frozen confirmatory referee from exploratory search. The harness enforces transitive source-group clustering prior to length truncation or noise injection, full reference-fitted vocabularies, group-clustered BCa intervals, exact within-line order advantage, bounded-mean betting e-processes under online e-BH, and a six-gate rights and anti-NonCommercial preflight. Following Stage 1 pre-registration, we execute blind Tier-2 calibration under locked thresholds (zero post-hoc tuning) across Vedic Sanskrit, Neo-Assyrian Akkadian, and a bounded subset of Latin epigraphy (\textsc{LIST} v1.2). The referee cleanly separates known positives from cross-language decoys and adversarial swap-search attacks, abstains fail-closed when transitive epigraphic clustering leaves fewer than 32 evaluation groups (Akkadian RIAO, Ur~III ETSCRI, Pre-Coptic Egyptian, Classical Chinese), and blocks non-compliant corpora prior to ingestion (IGCyr on \texttt{CC-BY-NC-4.0}; \texttt{proto-elamite\_data} on glyph-only \texttt{.eps} files). No Indus script corpus or published decipherment key has been ingested or scored.
 \end{abstract}
 
 \section{Introduction}
-Statistical arguments over short ancient inscriptions—especially the Indus Valley script, where mean inscription length is roughly 3.7--4.5 signs—have oscillated for two decades between linguistic-structure claims \citep{rao2009entropic} and non-linguistic symbol-system critiques \citep{farmer2004collapse,sproat2014statistical}. A recurring methodological defect underlies both sides and almost all automated decipherment proposals: the same pipeline that searches over sign-to-morpheme keys also selects the evaluation slice, tunes smoothing and cutoff hyperparameters, and reports $p$-values without accounting for duplicate seals, shared moulds, or repeated search trials.
+Statistical arguments over short ancient inscriptions---especially the Indus Valley script, where mean inscription length is roughly 3.7--4.5 signs---have oscillated for two decades between linguistic-structure claims \citep{rao2009entropic} and non-linguistic symbol-system critiques \citep{farmer2004collapse,sproat2014statistical}. A recurring methodological defect underlies both sides and almost all automated decipherment proposals: the same pipeline that searches over sign-to-morpheme keys also selects the evaluation slice, tunes smoothing and cutoff hyperparameters, and reports $p$-values without accounting for duplicate seals, shared moulds, or repeated search trials.
 
-We release an open-source, offline-first referee harness\ifreviewmode\footnote{Anonymized repository and Stage 1 pre-registration archive are attached as supplementary material; archival DOIs will be restored upon acceptance.}\else\footnote{Code (MIT): \url{https://github.com/sanjabh11/indus-decipherment-eval}; \texttt{v0.2.0} Zenodo DOI \texttt{10.5281/zenodo.25331629}; Stage 1 OSF DOI \texttt{10.17605/OSF.IO/ZGH5M}.}\fi{} designed for a narrower, testable job: given a proposed sign-to-token key and a rights-cleared corpus, decide deterministically whether held-out predictive gain exceeds pre-registered thresholds—or fail closed to \texttt{inconclusive} or \texttt{unsupported}. Our resource makes four concrete contributions:
+We release an open-source, offline-first referee harness\ifreviewmode\footnote{Anonymized repository and Stage 1 pre-registration archive are attached as supplementary material; archival DOIs will be restored upon acceptance.}\else\footnote{Code (MIT): \url{https://github.com/sanjabh11/indus-decipherment-eval}; \texttt{v0.2.0} Zenodo DOI \texttt{10.5281/zenodo.25331629}; Stage 1 OSF DOI \texttt{10.17605/OSF.IO/ZGH5M}.}\fi{} designed for a narrower, testable job: given a proposed sign-to-token key and a rights-cleared corpus, decide deterministically whether held-out predictive gain exceeds pre-registered thresholds---or fail closed to \texttt{inconclusive} or \texttt{unsupported}. Our resource makes four concrete contributions:
 \begin{enumerate}
   \setlength{\itemsep}{1pt}
   \item \textbf{Frozen confirmatory protocol (\texttt{v3}):} A cryptographically hashed specification combining transitive split-before-truncation clustering, clustered BCa intervals \citep{efron1987better}, exact within-line order advantage, and bounded-mean betting e-processes \citep{waudbysmith2024estimating} under online e-BH \citep{wang2022false}.
@@ -69,7 +69,7 @@ Candidate corpora must clear six machine-checked gates (\texttt{authorization}, 
 
 \section{Synthetic and Empirical Calibration}
 \paragraph{Synthetic ladder (\texttt{v3}, seed 42).}
-On the frozen six-case synthetic calibration ladder (\texttt{bundle\_sha256} \texttt{55eece7d...}), the positive control passes with effect $1.9895$ bits/tok (95\% BCa $[1.7523, 2.2247]$, order advantage $1.6232$, $E = 1.13 \times 10^8$). All five negative controls produce \textbf{zero false positives}: \texttt{matched\_wrong} ($-1.9895$, $E = 0.006$), \texttt{sigil} ($0.0562$, $E = 0.33$), \texttt{heraldic} ($0.0623$, $E = 0.34$), and \texttt{decoy} ($0.0497$, $E = 0.33$) resolve to \texttt{unsupported}, while \texttt{shuffle}—whose unigram match yields effect $0.5339$ and $\mathrm{BCa}_{0.025} = 0.3326 > 0.25$—is caught by both negative order advantage ($-0.1927$) and $E = 6.60 < 40$. Under tuning-only swap-search attacks up to $B = 1000$ on \texttt{shuffle}, tuning inflation reaches $+0.2855$ bits/tok while held-out gain drops to $-0.0641$ ($E = 3.78$, zero rejections).
+On the frozen six-case synthetic calibration ladder (\texttt{bundle\_sha256} \texttt{55eece7d...}), the positive control passes with effect $1.9895$ bits/tok (95\% BCa $[1.7523, 2.2247]$, order advantage $1.6232$, $E = 1.13 \times 10^8$). All five negative controls produce \textbf{zero false positives}: \texttt{matched\_wrong} ($-1.9895$, $E = 0.006$), \texttt{sigil} ($0.0562$, $E = 0.33$), \texttt{heraldic} ($0.0623$, $E = 0.34$), and \texttt{decoy} ($0.0497$, $E = 0.33$) resolve to \texttt{unsupported}, while \texttt{shuffle}---whose unigram match yields effect $0.5339$ and $\mathrm{BCa}_{0.025} = 0.3326 > 0.25$---is caught by both negative order advantage ($-0.1927$) and $E = 6.60 < 40$. Under tuning-only swap-search attacks up to $B = 1000$ on \texttt{shuffle}, tuning inflation reaches $+0.2855$ bits/tok while held-out gain drops to $-0.0641$ ($E = 3.78$, zero rejections).
 
 \begin{table*}[t]
 \centering
@@ -104,7 +104,7 @@ Corpus & Tier / License & Comp. & Eval $G$ & Vocab & Effect & 95\% BCa & Order A
 Table~\ref{tab:main} (top) reports the five rights-cleared Tier-1 corpora spanning Sumerian \citep{chiarcos2018mtaac}, Pre-Coptic Egyptian, Classical Chinese, and a Japanese cross-language decoy. \texttt{ur3\_mtaac\_manual} (371 administrative tablets, 74 evaluation groups, mean length 3.19) clears all gates (\texttt{supported}), whereas \texttt{japanese\_pud} (99 groups) is rejected with zero false positives ($-0.0034$ bits/tok, $E = 0.55$). Three smaller splits (\texttt{ur3\_mtaac\_etcsri}, \texttt{egyptian\_pc}, \texttt{classical\_chinese\_kyoto}) drop below 32 evaluation groups once document-level transitive clustering is enforced and abstain cleanly as \texttt{inconclusive}.
 
 \paragraph{Pre-registered blind Tier-2 calibration (Phase 4).}
-After freezing Stage 1 rules on OSF, we audited five unseen Tier-2 candidates. Two failed preflight before ingestion: \texttt{igcyr\_v0\_3\_greek} carries \texttt{CC-BY-NC-4.0} (hard-blocked), and cloning \texttt{cdli-gh/proto-elamite\_data} (\texttt{d2de8fc}) revealed 1,330 \texttt{.eps} sign-glyph vectors with zero ATF transliterations (blocked rather than silently substituted). The three cleared corpora—Vedic Sanskrit \citep{hellwig2020treebank} (\texttt{dev}+\texttt{test}, 5,705 sentences, 341 \texttt{text::chapter} groups; 23\,MB \texttt{train} excluded by the $\le 20$\,MiB guard), Neo-Assyrian Akkadian royal inscriptions \citep{luukko2020akkadian} (1,874 sentences, 138 Oracc Q-IDs), and a deterministic seed-42 bounded subset of 2,500 conservative Roman inscriptions (474\,KB) from \textsc{LIST} v1.2 \citep{kase2024list} grouped by \texttt{province::findspot}—were scored once under locked thresholds:
+After freezing Stage 1 rules on OSF, we audited five unseen Tier-2 candidates. Two failed preflight before ingestion: \texttt{igcyr\_v0\_3\_greek} carries \texttt{CC-BY-NC-4.0} (hard-blocked), and cloning \texttt{cdli-gh/proto-elamite\_data} (\texttt{d2de8fc}) revealed 1,330 \texttt{.eps} sign-glyph vectors with zero ATF transliterations (blocked rather than silently substituted). The three cleared corpora---Vedic Sanskrit \citep{hellwig2020treebank} (\texttt{dev}+\texttt{test}, 5,705 sentences, 341 \texttt{text::chapter} groups; 23\,MB \texttt{train} excluded by the $\le 20$\,MiB guard), Neo-Assyrian Akkadian royal inscriptions \citep{luukko2020akkadian} (1,874 sentences, 138 Oracc Q-IDs), and a deterministic seed-42 bounded subset of 2,500 conservative Roman inscriptions (474\,KB) from \textsc{LIST} v1.2 \citep{kase2024list} grouped by \texttt{province::findspot}---were scored once under locked thresholds:
 \begin{itemize}
   \setlength{\itemsep}{1pt}
   \item \textbf{\texttt{ud\_sanskrit\_vedic}} (84 eval groups, OOV 23.7\%) passes at 0\% noise ($1.8747$ bits/tok, $E = 118.80$) and degrades monotonically to \texttt{inconclusive} at 50\% and 75\% substitution noise (Table~\ref{tab:horizon}).
@@ -162,6 +162,5 @@ In accordance with ACL double-blind review policy, this section discloses genera
 The human author designed the statistical protocol, pre-registration freeze, verification gates, and experimental conclusions. Generative AI coding and writing assistants (Codex, Antigravity, Gemini) were used for software scaffolding, refactoring, test generation, and prose tightening under independent read-only review and mechanical verification.
 \fi
 
-\bibliographystyle{plainnat}
 \bibliography{references}
 \end{document}
