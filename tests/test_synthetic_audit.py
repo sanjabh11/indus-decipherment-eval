@@ -47,6 +47,23 @@ def test_injective_keys_do_not_report_degenerate_partition_ari_as_stability() ->
         assert "cross_fold_key_agreement" in case["metrics"]
 
 
+def test_v1_cli_prints_fixed_case_count_when_manifest_is_v1_shape(
+    tmp_path, capsys, monkeypatch
+) -> None:
+    out = tmp_path / "v1-cli-out"
+
+    def fake_write_audit_bundle(*args, **kwargs) -> dict[str, str]:
+        return {"bundle_sha256": "0" * 64}
+
+    monkeypatch.setattr("indus_eval.cli.write_audit_bundle", fake_write_audit_bundle)
+
+    code = main(["audit-synthetic", "--out", str(out), "--seed", "42"])
+    captured = capsys.readouterr()
+
+    assert code == 0
+    assert "audit_card_cases=4" in captured.out
+
+
 def test_leakage_probe_raises_before_scoring() -> None:
     with pytest.raises(LeakageError):
         run_synthetic_audit(seed=42, leakage_probe=True)

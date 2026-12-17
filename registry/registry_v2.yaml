@@ -1,0 +1,267 @@
+registry_id: indus-decipherment-eval
+registry_version: 0.2.0-calibration-candidate
+supersedes_registry_version: 0.1.0-synthetic-milestone
+immutable_after_preregistration: true
+seed: 42
+preregistration:
+  status: local_frozen_protocol
+  integrity_receipt_only: true
+  independent_preregistration: false
+  threshold_tuning_after_acceptance_allowed: false
+  exploratory_basis_disclosure_required: true
+  outcome_informed_threshold_development_disclosed: true
+  unenforced_process_commitments:
+    immutable_after_preregistration: true
+    threshold_tuning_after_acceptance_allowed: false
+    enforcement_note: >-
+      These are social/process commitments documented for review. Local hashes detect
+      file drift only; they cannot prove independent preregistration or prevent an
+      operator from editing and regenerating the receipt.
+runtime:
+  python_executable: "3.11"
+  exact_reproduction_requires_python: "3.11"
+  dependency_lock: uv.lock
+  offline_only: true
+seed_policy:
+  frozen_acceptance_seed: 42
+  non_frozen_seed_outputs_marked_exploratory_not_acceptance_evidence: true
+implementation_freeze:
+  manifest_file: registry/protocol_manifest_v2.json
+  live_manifest_must_match_before_scoring: true
+  manifest_must_include:
+    - registry_v2_yaml_sha256
+    - implementation_source_file_sha256
+    - uv_lock_sha256
+    - python_version_and_pyproject_sha256
+    - serialized_correct_and_matched_wrong_keys
+    - plaintext_forms_partitions_and_frequency_weights
+    - language_model_hyperparameters
+    - case_order_and_artifact_digests
+scope:
+  isolated_synthetic_only: true
+  real_corpora_allowed: false
+  published_keys_allowed: false
+  external_adapters_allowed: false
+  network_access_allowed: false
+  scientific_indus_claim_allowed: false
+case_order:
+  - planted_cipher_correct_key
+  - planted_cipher_matched_wrong_key
+  - synthetic_sigil_structured_negative
+  - heraldic_structured_negative
+  - within_shuffle_structured_negative
+  - sparse_ambiguous_positive
+fixture_generation:
+  generator_version: positional_template_calibration_v2_compatibility_constrained
+  plaintext_partitions:
+    partition_names:
+      - reference
+      - tuning
+      - evaluation
+    normalization: exact_token_tuple
+    assignment_method: deterministic_round_robin_over_sorted_forms
+    stratified_assignment: false
+    exact_form_holdout_not_template_family_holdout: true
+    near_neighbor_overlap_diagnostics_required: true
+    template_constraints:
+      opener_core_compatibility:
+        va:
+          - ka
+          - li
+        ri:
+          - mu
+          - ka
+        sa:
+          - li
+          - ka
+      core_closer_compatibility:
+        ka:
+          - ti
+          - pu
+          - na
+        mu:
+          - na
+          - ni
+          - ti
+        li:
+          - pu
+          - ti
+          - ni
+      bridge_positions:
+        - none
+        - before_core
+        - after_core
+        - before_and_after_core
+      maximum_length: 5
+      rationale: >-
+        compatibility constraints prevent every within-class wrong substitution
+        from remaining structurally valid, so sequence grammar rather than
+        fixture labels carries the positive-control evidence
+    round_robin_pattern:
+      - reference
+      - reference
+      - tuning
+      - evaluation
+      - reference
+      - evaluation
+      - tuning
+      - reference
+      - evaluation
+      - evaluation
+    frequency_weight_formula: base_1_plus_2_if_opener_va_plus_1_if_core_ka_plus_1_if_bridge_ra_plus_2_if_closer_ti
+    zero_exact_overlap_required: true
+    tuning_partition_role: reserved_not_used_for_fixed_key_acceptance_scoring
+  correct_key:
+    key_id: correct_positional_substitution_v2
+    type: injective_substitution
+    mapping_source: fixed_explicit_permutation
+    serialized_mapping_frozen_in_protocol_manifest: true
+    oracle_fixed_key_control_not_blind_key_recovery: true
+  matched_wrong_key:
+    key_id: matched_wrong_positional_cycle_v2
+    type: injective_substitution
+    derivation: fixed_no_fixed_point_rotation_within_preregistered_positional_classes
+    positional_class_knowledge_matched: true
+    hardest_adversarial_wrong_key: false
+    same_vocabulary_as_correct: true
+    same_sign_inventory_as_correct: true
+    same_scoring_budget_as_correct: true
+    serialized_mapping_frozen_in_protocol_manifest: true
+  planted_evaluation:
+    clean_rows: 192
+    damaged_rows: 2
+    minimum_exact_unique_evaluation_texts: 64
+    distinct_evaluation_forms_expected: 64
+    selection_method: all_evaluation_partition_forms_one_form_triplicated_within_independent_mould
+    selection_rationale: >-
+      every distinct evaluation form is represented; frequency weights affect
+      reference replication only and do not select or weight evaluation rows
+    evaluation_selection_is_frequency_biased: false
+  structured_negatives:
+    rows_per_case: 192
+    length_matching: exact_planted_length_distribution
+    unmatched_properties_must_be_named: true
+  ambiguity_probe:
+    design: sparse_short_observation_set
+    must_abstain_when_evidence_cannot_distinguish_candidate_and_comparator: true
+splits:
+  folds: 3
+  independent_source_group_edges:
+    - artifact_id
+    - known_mould_family_id
+    - exact_normalized_text
+  transitive_connected_grouping: true
+  split_before_crop_shuffle_or_score_transform: true
+  dedupe_after_source_grouping: true
+  preserve_duplicate_witness_counts: true
+  exact_text_deduplication: true
+  exact_normalized_text_definition: ordered_case_sensitive_canonical_sign_identifier_tuple_no_edge_whitespace
+  quarantine_incomplete_or_lacuna_rows: true
+  explicit_folds:
+    reject_mixed_explicit_and_implicit: true
+    reject_out_of_range_ids: true
+    reject_partial_row_assignments: true
+    reject_connected_group_overlap: true
+  audit_wide_preflight_constructs_source_groups_before_any_case_scoring: true
+  missing_metadata:
+    invent_missing_mould_family: false
+    invent_missing_site: false
+    unknown_mould_family_is_not_grouping_evidence: true
+    missing_site_may_be_blank_end_to_end: true
+    object_type_and_field_motif_must_be_nonblank: true
+    missing_site_excluded_from_site_holdout: true
+  site_holdout:
+    separate_from_within_site_grouped_evaluation: true
+    site_is_not_a_mould_fallback: true
+statistics:
+  shuffle_draws: 1000
+  shuffle_within_text_only: true
+  shuffle_pvalue_correction: plus_one
+  null_resolution: 0.000999000999000999
+  order_score: smoothed_positional_bigram_mixture_negative_log_likelihood
+  order_score_row_definition: per_row_mean_bits_per_token
+  order_score_corpus_aggregation: unweighted_mean_over_canonical_deduplicated_rows
+  order_advantage: null_mean_nll_minus_observed_nll
+  effect_size_unit: unweighted_mean_of_per_row_mean_bits_per_token
+  comparative_bootstrap_draws: 512
+  comparative_bootstrap_direction: comparator_mean_nll_minus_candidate_mean_nll_positive_favors_candidate
+  comparative_bootstrap_role: diagnostic_source_group_clustered_uncertainty_not_verdict_gate
+  comparator_effect_decomposition:
+    report_within_shuffle_nonsequential_reference: true
+    subtraction_is_heuristic_not_causal_decomposition: true
+    diagnostic_not_gate: true
+  key_induction:
+    algorithm: deterministic_simulated_annealing_frequency_seeded
+    iterations: 4800
+    initial_temperature: 0.35
+    final_temperature: 0.02
+    role: diagnostic_identifiability_not_correctness_gate
+    report_frequency_seeded_initialization_agreement: true
+    report_optimizer_delta_over_initialization: true
+    report_induced_fold_key_gold_recovery_when_gold_exists: true
+  key_stability:
+    primary: exact_sign_token_agreement
+    comparison_domain: signs_observed_in_both_folds
+    label_identity: canonical_synthetic_tokens_no_permutation_alignment
+    partition_ari_nmi: excluded_for_injective_keys_singleton_partition_degenerate
+thresholds:
+  positive_control:
+    min_token_coverage: 0.90
+    min_order_advantage_bits: 0.35
+    max_shuffle_pvalue: 0.05
+    min_gold_key_recovery: 0.80
+    min_comparative_nll_advantage_bits: 0.25
+  insufficiency:
+    min_effective_source_groups: 4
+    min_canonical_evaluation_rows: 12
+    min_gold_recovery_sign_denominator: 8
+    min_fold_pairs_with_sufficient_overlap: 1
+    sufficient_fold_pair_overlap_definition: at_least_two_shared_observed_signs
+    missing_fold_overlap_is_null_not_zero: true
+    comparative_reporting_floor_bits: 0.10
+    comparator_floor_rule: signed_nonnegative_effect_below_floor_only_when_all_noncomparator_gates_pass
+    negative_comparator_effect_is_evidence_against_candidate_not_insufficient: true
+  negative_controls:
+    structured_negative_expected_verdict: fixed_key_positive_control_not_supported
+    no_population_false_positive_rate_claim_from_small_controls: true
+    absent_gold_or_comparator_is_a_construction_gate: true
+    frequency_fitted_control_keys_are_decoys_not_independent_key_induction: true
+    control_key_frequency_fit_uses_canonical_deduplicated_rows: true
+    within_shuffle_rows_must_be_deranged_when_a_derangement_exists: true
+reporting:
+  separate_dimensions:
+    - structural_predictability
+    - mapping_recovery
+    - comparative_evidence
+    - evidence_sufficiency
+  report_effect_sizes: true
+  report_denominators: true
+  report_seed_and_null_resolution: true
+  report_shuffle_monte_carlo_error: true
+  report_comparator_bootstrap_uncertainty: true
+  report_partition_near_neighbor_diagnostics: true
+  report_oracle_fixed_key_control_status: true
+  report_oracle_gold_self_comparison_vacuity: true
+  report_induced_key_gold_recovery_diagnostic_not_gate: true
+  report_comparator_floor_signed_decisive_rule: true
+  report_effective_source_group_counts: true
+  report_site_holdout_axis_separately: true
+  report_duplicate_witness_counts: true
+  inconclusive_when_evidence_is_insufficient: true
+  stable_wrong_mapping_is_wrong: true
+  shuffle_or_entropy_alone_cannot_establish_correct_reading: true
+  gates_must_not_use_fixture_names_or_case_labels: true
+audit_card:
+  formats:
+    - markdown
+    - html
+    - json
+  include_registry_sha256: true
+  include_protocol_manifest_sha256: true
+  include_seed: true
+  include_run_type_frozen_or_exploratory: true
+  include_zero_overlap_receipt: true
+  include_comparator_identity: true
+  include_matching_limitations: true
+  exclude_wall_clock_timestamps: true
+  exclude_absolute_paths: true

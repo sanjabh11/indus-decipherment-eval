@@ -6,6 +6,12 @@ from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import dataclass
 
 UNKNOWN_TOKEN = "<unk>"
+BIGRAM_MIXTURE_WEIGHT = 0.65
+POSITIONAL_MIXTURE_WEIGHT = 0.25
+UNIGRAM_MIXTURE_WEIGHT = 0.10
+POSITIONAL_MODEL_ORDER = 6
+DEFAULT_SMOOTHING_ALPHA = 0.1
+DEFAULT_FLOOR_PROBABILITY = 1e-6
 
 
 @dataclass(frozen=True)
@@ -14,7 +20,10 @@ class SyntheticNgramModel:
     unigram_prob: Mapping[str, float]
     bigram_prob: Mapping[tuple[str, str], float]
     positional_prob: tuple[Mapping[str, float], ...]
-    floor_probability: float = 1e-6
+    floor_probability: float = DEFAULT_FLOOR_PROBABILITY
+    bigram_mixture_weight: float = BIGRAM_MIXTURE_WEIGHT
+    positional_mixture_weight: float = POSITIONAL_MIXTURE_WEIGHT
+    unigram_mixture_weight: float = UNIGRAM_MIXTURE_WEIGHT
 
     def token_probability(self, token: str, previous: str | None, position: int) -> float:
         if token not in self.vocabulary:
@@ -25,7 +34,11 @@ class SyntheticNgramModel:
             positional = self.positional_prob[position].get(token, 0.0)
         else:
             positional = unigram
-        mixture = 0.65 * bigram + 0.25 * positional + 0.10 * unigram
+        mixture = (
+            self.bigram_mixture_weight * bigram
+            + self.positional_mixture_weight * positional
+            + self.unigram_mixture_weight * unigram
+        )
         return max(mixture, self.floor_probability)
 
     def sequence_nll_bits(self, tokens: Sequence[str]) -> float:
@@ -43,7 +56,7 @@ def train_synthetic_ngram_model(
     reference_sequences: Iterable[Sequence[str]],
     *,
     vocabulary: Sequence[str],
-    alpha: float = 0.1,
+    alpha: float = DEFAULT_SMOOTHING_ALPHA,
 ) -> SyntheticNgramModel:
     """Train a smoothed unigram/bigram/positional model from closed synthetic data."""
 
@@ -52,8 +65,8 @@ def train_synthetic_ngram_model(
     unigram_counts: Counter[str] = Counter()
     bigram_counts: Counter[tuple[str, str]] = Counter()
     previous_counts: Counter[str] = Counter()
-    positional_counts: list[Counter[str]] = [Counter() for _ in range(6)]
-    positional_totals = [0 for _ in range(6)]
+    positional_counts: list[Counter[str]] = [Counter() for _ in range(POSITIONAL_MODEL_ORDER)]
+    positional_totals = [0 for _ in range(POSITIONAL_MODEL_ORDER)]
 
     for sequence in sequences:
         previous: str | None = None

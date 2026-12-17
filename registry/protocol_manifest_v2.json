@@ -1,0 +1,3771 @@
+{
+  "cases": {
+    "artifact_digests": {
+      "heraldic_structured_negative": "3fcf6c2b77d57780878b256fa2adf5a775d2c0205c6dcc578411cda4a0e4e41a",
+      "planted_cipher_correct_key": "7e41acf4096ef5f93113e6ef2779b027afec1dee0cf8c0ddd8006135aaf4df93",
+      "planted_cipher_matched_wrong_key": "7e41acf4096ef5f93113e6ef2779b027afec1dee0cf8c0ddd8006135aaf4df93",
+      "sparse_ambiguous_positive": "165b65a6ca4bf727d9f5268e5aab3756f5163bf79de3ce35b7fb113c20f617a2",
+      "synthetic_sigil_structured_negative": "93752ead78e5c85a36274e5a1769c82f93a9b49e9f44cdd60b9390e4cb2b0e7a",
+      "within_shuffle_structured_negative": "344e41b3a7cce4056e6ee08b02b0d64bd593618a04359129c9482d51c046d103"
+    },
+    "artifact_row_counts": {
+      "heraldic_structured_negative": 192,
+      "planted_cipher_correct_key": 194,
+      "planted_cipher_matched_wrong_key": 194,
+      "sparse_ambiguous_positive": 6,
+      "synthetic_sigil_structured_negative": 192,
+      "within_shuffle_structured_negative": 192
+    },
+    "case_order": [
+      "planted_cipher_correct_key",
+      "planted_cipher_matched_wrong_key",
+      "synthetic_sigil_structured_negative",
+      "heraldic_structured_negative",
+      "within_shuffle_structured_negative",
+      "sparse_ambiguous_positive"
+    ]
+  },
+  "dependency_lock_file": "uv.lock",
+  "dependency_lock_sha256": "ba6aef96cff45318d87dd510776517cd5ad0df8002b6d0fed1b1cf4519ad4ff1",
+  "expected_python": "3.11",
+  "expected_python_source": ".python-version",
+  "frozen_seed": 42,
+  "implementation_source_sha256": {
+    "src/indus_eval/__init__.py": "c1fd6b03f412e0493e89ce8777c6121a6d17683bdc533a9165ffce3bbb83b57a",
+    "src/indus_eval/audit.py": "cca887b13fd1f8597dbabcb1a95ff28b5f9183632abb58dff64a84488f58c2e4",
+    "src/indus_eval/calibration.py": "bff9fa41e609ea5a242429443497926008979b9c39165aa270fb5b8d7fceda8c",
+    "src/indus_eval/calibration_fixtures.py": "ca1bebc9f4b52149c07b6354cfa2725081f0f675fba3679e729a75c8b2d98149",
+    "src/indus_eval/cli.py": "d244703794ae60c6236a9a81280fa80aa48027822a19b845052f08321ef17eeb",
+    "src/indus_eval/cv.py": "ac7f956e27dce4e445e415d53157b3f0c9b14e7139c8dabb4663df45179cbf27",
+    "src/indus_eval/fixtures.py": "dd04ad37ba075b237177d57ed175fe7c6e5d7151d51e918bc6d5bca2c52acfa6",
+    "src/indus_eval/key_induction.py": "2d7d45f6be8782cb90a7ccf6355e642c0477fccea40fbe9ff5b85778565e2812",
+    "src/indus_eval/language_model.py": "cd8eea0c78a07b655b104c181c163b3b4bf743882a89f7b86863dbf48ef1cf11",
+    "src/indus_eval/protocol_manifest.py": "c53b41946ab986ef9bd06607c52ddcb56961332dc1ae37b3bc4404b51b0e77a6",
+    "src/indus_eval/registry.py": "f1cdb5d744b3c44bc143ad491f7501019f9cc471b601d0bb97f9586d6e4f0d41",
+    "src/indus_eval/schema.py": "245dc9f64f1f26e3ce850f8c2efcb4062daf8b5e577f938f37f549314a20b21d",
+    "src/indus_eval/scoring.py": "1b8ec40b03bb13d6b09db0589342b6de0ae1b1e60cb074720d46d02c3b0d3368",
+    "tests/test_calibration_cli.py": "d73ef08fe35ef8dd1a8fd380ad7a87267a5a071aad210b43613491fabd9c4d82",
+    "tests/test_calibration_ladder.py": "0b2cfee13211b95897aab03178aac06afadd9ab562b34113b71196ff5cd600cb",
+    "tests/test_determinism.py": "238ac1314b6b6caf41e1d31bd1a8a897f15940fe624cc9950d53c0907de24e96",
+    "tests/test_leakage.py": "acf7655682c9b4d0b5a949c6f44a062dd6daa1ea72b7b2d41a50f5d991b1d06e",
+    "tests/test_schema.py": "ccac6d789d079e52ceb6eb9acf2ecab299d16884aec51556adb7568e91159c8f",
+    "tests/test_scope.py": "65847db0e1134a7719dabb563ac72549fd946d82264f359bfdeda21389f47d74",
+    "tests/test_split_integrity.py": "7935f9bf284b70a03be5348fd1ae8aed843accb2087cb6940a8ade7e06a77af0",
+    "tests/test_synthetic_audit.py": "15502904be77f50ec98162784c023d3ee2949b4a8a4dd32d662a993e2fa3d405"
+  },
+  "keys": {
+    "correct": {
+      "key_id": "correct_positional_substitution_v2",
+      "mapping": {
+        "S001": "ti",
+        "S002": "va",
+        "S003": "pu",
+        "S004": "ka",
+        "S005": "ra",
+        "S006": "sa",
+        "S007": "ri",
+        "S008": "ta",
+        "S009": "mu",
+        "S010": "ni",
+        "S011": "na",
+        "S012": "li"
+      },
+      "mapping_sha256": "dc6f449383abffaccec957a6427a96af7a9a9590f33020f3227adfa1866a27a6"
+    },
+    "matched_wrong": {
+      "derivation": "no_fixed_point_rotation_within_positional_classes",
+      "key_id": "matched_wrong_positional_cycle_v2",
+      "mapping": {
+        "S001": "na",
+        "S002": "ri",
+        "S003": "ti",
+        "S004": "li",
+        "S005": "ta",
+        "S006": "va",
+        "S007": "sa",
+        "S008": "ra",
+        "S009": "ka",
+        "S010": "pu",
+        "S011": "ni",
+        "S012": "mu"
+      },
+      "mapping_sha256": "1948ceb485f7fbd7d666e72c35b313167402affdbc8efd9c1fe489c9ad5018c5"
+    }
+  },
+  "language_model": {
+    "floor_probability": 1e-06,
+    "mixture_weights": {
+      "bigram": 0.65,
+      "positional": 0.25,
+      "unigram": 0.1
+    },
+    "positional_model_order": 6,
+    "smoothing_alpha": 0.1
+  },
+  "plaintext": {
+    "core_closer_compatibility": {
+      "ka": [
+        "ti",
+        "pu",
+        "na"
+      ],
+      "li": [
+        "pu",
+        "ti",
+        "ni"
+      ],
+      "mu": [
+        "na",
+        "ni",
+        "ti"
+      ]
+    },
+    "form_count": 162,
+    "forms": [
+      [
+        "ri",
+        "ka",
+        "na"
+      ],
+      [
+        "ri",
+        "ka",
+        "pu"
+      ],
+      [
+        "ri",
+        "ka",
+        "ra",
+        "na"
+      ],
+      [
+        "ri",
+        "ka",
+        "ra",
+        "pu"
+      ],
+      [
+        "ri",
+        "ka",
+        "ra",
+        "ti"
+      ],
+      [
+        "ri",
+        "ka",
+        "ta",
+        "na"
+      ],
+      [
+        "ri",
+        "ka",
+        "ta",
+        "pu"
+      ],
+      [
+        "ri",
+        "ka",
+        "ta",
+        "ti"
+      ],
+      [
+        "ri",
+        "ka",
+        "ti"
+      ],
+      [
+        "ri",
+        "mu",
+        "na"
+      ],
+      [
+        "ri",
+        "mu",
+        "ni"
+      ],
+      [
+        "ri",
+        "mu",
+        "ra",
+        "na"
+      ],
+      [
+        "ri",
+        "mu",
+        "ra",
+        "ni"
+      ],
+      [
+        "ri",
+        "mu",
+        "ra",
+        "ti"
+      ],
+      [
+        "ri",
+        "mu",
+        "ta",
+        "na"
+      ],
+      [
+        "ri",
+        "mu",
+        "ta",
+        "ni"
+      ],
+      [
+        "ri",
+        "mu",
+        "ta",
+        "ti"
+      ],
+      [
+        "ri",
+        "mu",
+        "ti"
+      ],
+      [
+        "ri",
+        "ra",
+        "ka",
+        "na"
+      ],
+      [
+        "ri",
+        "ra",
+        "ka",
+        "pu"
+      ],
+      [
+        "ri",
+        "ra",
+        "ka",
+        "ra",
+        "na"
+      ],
+      [
+        "ri",
+        "ra",
+        "ka",
+        "ra",
+        "pu"
+      ],
+      [
+        "ri",
+        "ra",
+        "ka",
+        "ra",
+        "ti"
+      ],
+      [
+        "ri",
+        "ra",
+        "ka",
+        "ta",
+        "na"
+      ],
+      [
+        "ri",
+        "ra",
+        "ka",
+        "ta",
+        "pu"
+      ],
+      [
+        "ri",
+        "ra",
+        "ka",
+        "ta",
+        "ti"
+      ],
+      [
+        "ri",
+        "ra",
+        "ka",
+        "ti"
+      ],
+      [
+        "ri",
+        "ra",
+        "mu",
+        "na"
+      ],
+      [
+        "ri",
+        "ra",
+        "mu",
+        "ni"
+      ],
+      [
+        "ri",
+        "ra",
+        "mu",
+        "ra",
+        "na"
+      ],
+      [
+        "ri",
+        "ra",
+        "mu",
+        "ra",
+        "ni"
+      ],
+      [
+        "ri",
+        "ra",
+        "mu",
+        "ra",
+        "ti"
+      ],
+      [
+        "ri",
+        "ra",
+        "mu",
+        "ta",
+        "na"
+      ],
+      [
+        "ri",
+        "ra",
+        "mu",
+        "ta",
+        "ni"
+      ],
+      [
+        "ri",
+        "ra",
+        "mu",
+        "ta",
+        "ti"
+      ],
+      [
+        "ri",
+        "ra",
+        "mu",
+        "ti"
+      ],
+      [
+        "ri",
+        "ta",
+        "ka",
+        "na"
+      ],
+      [
+        "ri",
+        "ta",
+        "ka",
+        "pu"
+      ],
+      [
+        "ri",
+        "ta",
+        "ka",
+        "ra",
+        "na"
+      ],
+      [
+        "ri",
+        "ta",
+        "ka",
+        "ra",
+        "pu"
+      ],
+      [
+        "ri",
+        "ta",
+        "ka",
+        "ra",
+        "ti"
+      ],
+      [
+        "ri",
+        "ta",
+        "ka",
+        "ta",
+        "na"
+      ],
+      [
+        "ri",
+        "ta",
+        "ka",
+        "ta",
+        "pu"
+      ],
+      [
+        "ri",
+        "ta",
+        "ka",
+        "ta",
+        "ti"
+      ],
+      [
+        "ri",
+        "ta",
+        "ka",
+        "ti"
+      ],
+      [
+        "ri",
+        "ta",
+        "mu",
+        "na"
+      ],
+      [
+        "ri",
+        "ta",
+        "mu",
+        "ni"
+      ],
+      [
+        "ri",
+        "ta",
+        "mu",
+        "ra",
+        "na"
+      ],
+      [
+        "ri",
+        "ta",
+        "mu",
+        "ra",
+        "ni"
+      ],
+      [
+        "ri",
+        "ta",
+        "mu",
+        "ra",
+        "ti"
+      ],
+      [
+        "ri",
+        "ta",
+        "mu",
+        "ta",
+        "na"
+      ],
+      [
+        "ri",
+        "ta",
+        "mu",
+        "ta",
+        "ni"
+      ],
+      [
+        "ri",
+        "ta",
+        "mu",
+        "ta",
+        "ti"
+      ],
+      [
+        "ri",
+        "ta",
+        "mu",
+        "ti"
+      ],
+      [
+        "sa",
+        "ka",
+        "na"
+      ],
+      [
+        "sa",
+        "ka",
+        "pu"
+      ],
+      [
+        "sa",
+        "ka",
+        "ra",
+        "na"
+      ],
+      [
+        "sa",
+        "ka",
+        "ra",
+        "pu"
+      ],
+      [
+        "sa",
+        "ka",
+        "ra",
+        "ti"
+      ],
+      [
+        "sa",
+        "ka",
+        "ta",
+        "na"
+      ],
+      [
+        "sa",
+        "ka",
+        "ta",
+        "pu"
+      ],
+      [
+        "sa",
+        "ka",
+        "ta",
+        "ti"
+      ],
+      [
+        "sa",
+        "ka",
+        "ti"
+      ],
+      [
+        "sa",
+        "li",
+        "ni"
+      ],
+      [
+        "sa",
+        "li",
+        "pu"
+      ],
+      [
+        "sa",
+        "li",
+        "ra",
+        "ni"
+      ],
+      [
+        "sa",
+        "li",
+        "ra",
+        "pu"
+      ],
+      [
+        "sa",
+        "li",
+        "ra",
+        "ti"
+      ],
+      [
+        "sa",
+        "li",
+        "ta",
+        "ni"
+      ],
+      [
+        "sa",
+        "li",
+        "ta",
+        "pu"
+      ],
+      [
+        "sa",
+        "li",
+        "ta",
+        "ti"
+      ],
+      [
+        "sa",
+        "li",
+        "ti"
+      ],
+      [
+        "sa",
+        "ra",
+        "ka",
+        "na"
+      ],
+      [
+        "sa",
+        "ra",
+        "ka",
+        "pu"
+      ],
+      [
+        "sa",
+        "ra",
+        "ka",
+        "ra",
+        "na"
+      ],
+      [
+        "sa",
+        "ra",
+        "ka",
+        "ra",
+        "pu"
+      ],
+      [
+        "sa",
+        "ra",
+        "ka",
+        "ra",
+        "ti"
+      ],
+      [
+        "sa",
+        "ra",
+        "ka",
+        "ta",
+        "na"
+      ],
+      [
+        "sa",
+        "ra",
+        "ka",
+        "ta",
+        "pu"
+      ],
+      [
+        "sa",
+        "ra",
+        "ka",
+        "ta",
+        "ti"
+      ],
+      [
+        "sa",
+        "ra",
+        "ka",
+        "ti"
+      ],
+      [
+        "sa",
+        "ra",
+        "li",
+        "ni"
+      ],
+      [
+        "sa",
+        "ra",
+        "li",
+        "pu"
+      ],
+      [
+        "sa",
+        "ra",
+        "li",
+        "ra",
+        "ni"
+      ],
+      [
+        "sa",
+        "ra",
+        "li",
+        "ra",
+        "pu"
+      ],
+      [
+        "sa",
+        "ra",
+        "li",
+        "ra",
+        "ti"
+      ],
+      [
+        "sa",
+        "ra",
+        "li",
+        "ta",
+        "ni"
+      ],
+      [
+        "sa",
+        "ra",
+        "li",
+        "ta",
+        "pu"
+      ],
+      [
+        "sa",
+        "ra",
+        "li",
+        "ta",
+        "ti"
+      ],
+      [
+        "sa",
+        "ra",
+        "li",
+        "ti"
+      ],
+      [
+        "sa",
+        "ta",
+        "ka",
+        "na"
+      ],
+      [
+        "sa",
+        "ta",
+        "ka",
+        "pu"
+      ],
+      [
+        "sa",
+        "ta",
+        "ka",
+        "ra",
+        "na"
+      ],
+      [
+        "sa",
+        "ta",
+        "ka",
+        "ra",
+        "pu"
+      ],
+      [
+        "sa",
+        "ta",
+        "ka",
+        "ra",
+        "ti"
+      ],
+      [
+        "sa",
+        "ta",
+        "ka",
+        "ta",
+        "na"
+      ],
+      [
+        "sa",
+        "ta",
+        "ka",
+        "ta",
+        "pu"
+      ],
+      [
+        "sa",
+        "ta",
+        "ka",
+        "ta",
+        "ti"
+      ],
+      [
+        "sa",
+        "ta",
+        "ka",
+        "ti"
+      ],
+      [
+        "sa",
+        "ta",
+        "li",
+        "ni"
+      ],
+      [
+        "sa",
+        "ta",
+        "li",
+        "pu"
+      ],
+      [
+        "sa",
+        "ta",
+        "li",
+        "ra",
+        "ni"
+      ],
+      [
+        "sa",
+        "ta",
+        "li",
+        "ra",
+        "pu"
+      ],
+      [
+        "sa",
+        "ta",
+        "li",
+        "ra",
+        "ti"
+      ],
+      [
+        "sa",
+        "ta",
+        "li",
+        "ta",
+        "ni"
+      ],
+      [
+        "sa",
+        "ta",
+        "li",
+        "ta",
+        "pu"
+      ],
+      [
+        "sa",
+        "ta",
+        "li",
+        "ta",
+        "ti"
+      ],
+      [
+        "sa",
+        "ta",
+        "li",
+        "ti"
+      ],
+      [
+        "va",
+        "ka",
+        "na"
+      ],
+      [
+        "va",
+        "ka",
+        "pu"
+      ],
+      [
+        "va",
+        "ka",
+        "ra",
+        "na"
+      ],
+      [
+        "va",
+        "ka",
+        "ra",
+        "pu"
+      ],
+      [
+        "va",
+        "ka",
+        "ra",
+        "ti"
+      ],
+      [
+        "va",
+        "ka",
+        "ta",
+        "na"
+      ],
+      [
+        "va",
+        "ka",
+        "ta",
+        "pu"
+      ],
+      [
+        "va",
+        "ka",
+        "ta",
+        "ti"
+      ],
+      [
+        "va",
+        "ka",
+        "ti"
+      ],
+      [
+        "va",
+        "li",
+        "ni"
+      ],
+      [
+        "va",
+        "li",
+        "pu"
+      ],
+      [
+        "va",
+        "li",
+        "ra",
+        "ni"
+      ],
+      [
+        "va",
+        "li",
+        "ra",
+        "pu"
+      ],
+      [
+        "va",
+        "li",
+        "ra",
+        "ti"
+      ],
+      [
+        "va",
+        "li",
+        "ta",
+        "ni"
+      ],
+      [
+        "va",
+        "li",
+        "ta",
+        "pu"
+      ],
+      [
+        "va",
+        "li",
+        "ta",
+        "ti"
+      ],
+      [
+        "va",
+        "li",
+        "ti"
+      ],
+      [
+        "va",
+        "ra",
+        "ka",
+        "na"
+      ],
+      [
+        "va",
+        "ra",
+        "ka",
+        "pu"
+      ],
+      [
+        "va",
+        "ra",
+        "ka",
+        "ra",
+        "na"
+      ],
+      [
+        "va",
+        "ra",
+        "ka",
+        "ra",
+        "pu"
+      ],
+      [
+        "va",
+        "ra",
+        "ka",
+        "ra",
+        "ti"
+      ],
+      [
+        "va",
+        "ra",
+        "ka",
+        "ta",
+        "na"
+      ],
+      [
+        "va",
+        "ra",
+        "ka",
+        "ta",
+        "pu"
+      ],
+      [
+        "va",
+        "ra",
+        "ka",
+        "ta",
+        "ti"
+      ],
+      [
+        "va",
+        "ra",
+        "ka",
+        "ti"
+      ],
+      [
+        "va",
+        "ra",
+        "li",
+        "ni"
+      ],
+      [
+        "va",
+        "ra",
+        "li",
+        "pu"
+      ],
+      [
+        "va",
+        "ra",
+        "li",
+        "ra",
+        "ni"
+      ],
+      [
+        "va",
+        "ra",
+        "li",
+        "ra",
+        "pu"
+      ],
+      [
+        "va",
+        "ra",
+        "li",
+        "ra",
+        "ti"
+      ],
+      [
+        "va",
+        "ra",
+        "li",
+        "ta",
+        "ni"
+      ],
+      [
+        "va",
+        "ra",
+        "li",
+        "ta",
+        "pu"
+      ],
+      [
+        "va",
+        "ra",
+        "li",
+        "ta",
+        "ti"
+      ],
+      [
+        "va",
+        "ra",
+        "li",
+        "ti"
+      ],
+      [
+        "va",
+        "ta",
+        "ka",
+        "na"
+      ],
+      [
+        "va",
+        "ta",
+        "ka",
+        "pu"
+      ],
+      [
+        "va",
+        "ta",
+        "ka",
+        "ra",
+        "na"
+      ],
+      [
+        "va",
+        "ta",
+        "ka",
+        "ra",
+        "pu"
+      ],
+      [
+        "va",
+        "ta",
+        "ka",
+        "ra",
+        "ti"
+      ],
+      [
+        "va",
+        "ta",
+        "ka",
+        "ta",
+        "na"
+      ],
+      [
+        "va",
+        "ta",
+        "ka",
+        "ta",
+        "pu"
+      ],
+      [
+        "va",
+        "ta",
+        "ka",
+        "ta",
+        "ti"
+      ],
+      [
+        "va",
+        "ta",
+        "ka",
+        "ti"
+      ],
+      [
+        "va",
+        "ta",
+        "li",
+        "ni"
+      ],
+      [
+        "va",
+        "ta",
+        "li",
+        "pu"
+      ],
+      [
+        "va",
+        "ta",
+        "li",
+        "ra",
+        "ni"
+      ],
+      [
+        "va",
+        "ta",
+        "li",
+        "ra",
+        "pu"
+      ],
+      [
+        "va",
+        "ta",
+        "li",
+        "ra",
+        "ti"
+      ],
+      [
+        "va",
+        "ta",
+        "li",
+        "ta",
+        "ni"
+      ],
+      [
+        "va",
+        "ta",
+        "li",
+        "ta",
+        "pu"
+      ],
+      [
+        "va",
+        "ta",
+        "li",
+        "ta",
+        "ti"
+      ],
+      [
+        "va",
+        "ta",
+        "li",
+        "ti"
+      ]
+    ],
+    "frequency_weights": [
+      {
+        "form": [
+          "ri",
+          "ka",
+          "na"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ka",
+          "pu"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ka",
+          "ra",
+          "na"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "ri",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "ri",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "ri",
+          "ka",
+          "ta",
+          "na"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "ri",
+          "ka",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "ri",
+          "mu",
+          "na"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "ri",
+          "mu",
+          "ni"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "ri",
+          "mu",
+          "ra",
+          "na"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "mu",
+          "ra",
+          "ni"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "mu",
+          "ra",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "ri",
+          "mu",
+          "ta",
+          "na"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "ri",
+          "mu",
+          "ta",
+          "ni"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "ri",
+          "mu",
+          "ta",
+          "ti"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "ri",
+          "mu",
+          "ti"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "ka",
+          "na"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "ka",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "ka",
+          "ra",
+          "na"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "ka",
+          "ta",
+          "na"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "ka",
+          "ti"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "mu",
+          "na"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "mu",
+          "ni"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "mu",
+          "ra",
+          "na"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "mu",
+          "ra",
+          "ni"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "mu",
+          "ra",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "mu",
+          "ta",
+          "na"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "mu",
+          "ta",
+          "ni"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "mu",
+          "ta",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "ri",
+          "ra",
+          "mu",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "ka",
+          "na"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "ka",
+          "pu"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "ka",
+          "ra",
+          "na"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "ka",
+          "ta",
+          "na"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "ka",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "mu",
+          "na"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "mu",
+          "ni"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "mu",
+          "ra",
+          "na"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "mu",
+          "ra",
+          "ni"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "mu",
+          "ra",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "mu",
+          "ta",
+          "na"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "mu",
+          "ta",
+          "ni"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "mu",
+          "ta",
+          "ti"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "ri",
+          "ta",
+          "mu",
+          "ti"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "ka",
+          "na"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ka",
+          "pu"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ka",
+          "ra",
+          "na"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "sa",
+          "ka",
+          "ta",
+          "na"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "sa",
+          "ka",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "sa",
+          "li",
+          "ni"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "sa",
+          "li",
+          "pu"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "sa",
+          "li",
+          "ra",
+          "ni"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "li",
+          "ra",
+          "pu"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "li",
+          "ra",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "sa",
+          "li",
+          "ta",
+          "ni"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "sa",
+          "li",
+          "ta",
+          "pu"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "sa",
+          "li",
+          "ta",
+          "ti"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "li",
+          "ti"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "ka",
+          "na"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "ka",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "ka",
+          "ra",
+          "na"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "ka",
+          "ta",
+          "na"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "ka",
+          "ti"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "li",
+          "ni"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "li",
+          "pu"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "li",
+          "ra",
+          "ni"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "li",
+          "ra",
+          "pu"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "li",
+          "ra",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "li",
+          "ta",
+          "ni"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "li",
+          "ta",
+          "pu"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "li",
+          "ta",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "sa",
+          "ra",
+          "li",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "ka",
+          "na"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "ka",
+          "pu"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "ka",
+          "ra",
+          "na"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "ka",
+          "ta",
+          "na"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "ka",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "li",
+          "ni"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "li",
+          "pu"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "li",
+          "ra",
+          "ni"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "li",
+          "ra",
+          "pu"
+        ],
+        "weight": 2
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "li",
+          "ra",
+          "ti"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "li",
+          "ta",
+          "ni"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "li",
+          "ta",
+          "pu"
+        ],
+        "weight": 1
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "li",
+          "ta",
+          "ti"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "sa",
+          "ta",
+          "li",
+          "ti"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "va",
+          "ka",
+          "na"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ka",
+          "pu"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ka",
+          "ra",
+          "na"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "va",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "va",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        "weight": 7
+      },
+      {
+        "form": [
+          "va",
+          "ka",
+          "ta",
+          "na"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        "weight": 6
+      },
+      {
+        "form": [
+          "va",
+          "ka",
+          "ti"
+        ],
+        "weight": 6
+      },
+      {
+        "form": [
+          "va",
+          "li",
+          "ni"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "va",
+          "li",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "va",
+          "li",
+          "ra",
+          "ni"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "li",
+          "ra",
+          "pu"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "li",
+          "ra",
+          "ti"
+        ],
+        "weight": 6
+      },
+      {
+        "form": [
+          "va",
+          "li",
+          "ta",
+          "ni"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "va",
+          "li",
+          "ta",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "va",
+          "li",
+          "ta",
+          "ti"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "va",
+          "li",
+          "ti"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "ka",
+          "na"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "ka",
+          "pu"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "ka",
+          "ra",
+          "na"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        "weight": 7
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "ka",
+          "ta",
+          "na"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        "weight": 7
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "ka",
+          "ti"
+        ],
+        "weight": 7
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "li",
+          "ni"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "li",
+          "pu"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "li",
+          "ra",
+          "ni"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "li",
+          "ra",
+          "pu"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "li",
+          "ra",
+          "ti"
+        ],
+        "weight": 6
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "li",
+          "ta",
+          "ni"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "li",
+          "ta",
+          "pu"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "li",
+          "ta",
+          "ti"
+        ],
+        "weight": 6
+      },
+      {
+        "form": [
+          "va",
+          "ra",
+          "li",
+          "ti"
+        ],
+        "weight": 6
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "ka",
+          "na"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "ka",
+          "pu"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "ka",
+          "ra",
+          "na"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        "weight": 7
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "ka",
+          "ta",
+          "na"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        "weight": 6
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "ka",
+          "ti"
+        ],
+        "weight": 6
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "li",
+          "ni"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "li",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "li",
+          "ra",
+          "ni"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "li",
+          "ra",
+          "pu"
+        ],
+        "weight": 4
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "li",
+          "ra",
+          "ti"
+        ],
+        "weight": 6
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "li",
+          "ta",
+          "ni"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "li",
+          "ta",
+          "pu"
+        ],
+        "weight": 3
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "li",
+          "ta",
+          "ti"
+        ],
+        "weight": 5
+      },
+      {
+        "form": [
+          "va",
+          "ta",
+          "li",
+          "ti"
+        ],
+        "weight": 5
+      }
+    ],
+    "opener_core_compatibility": {
+      "ri": [
+        "mu",
+        "ka"
+      ],
+      "sa": [
+        "li",
+        "ka"
+      ],
+      "va": [
+        "ka",
+        "li"
+      ]
+    },
+    "partitions": {
+      "evaluation": [
+        [
+          "ri",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        [
+          "ri",
+          "ka",
+          "ta",
+          "na"
+        ],
+        [
+          "ri",
+          "ka",
+          "ti"
+        ],
+        [
+          "ri",
+          "mu",
+          "na"
+        ],
+        [
+          "ri",
+          "mu",
+          "ra",
+          "ti"
+        ],
+        [
+          "ri",
+          "mu",
+          "ta",
+          "ni"
+        ],
+        [
+          "ri",
+          "ra",
+          "ka",
+          "na"
+        ],
+        [
+          "ri",
+          "ra",
+          "ka",
+          "pu"
+        ],
+        [
+          "ri",
+          "ra",
+          "ka",
+          "ta",
+          "na"
+        ],
+        [
+          "ri",
+          "ra",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        [
+          "ri",
+          "ra",
+          "mu",
+          "ni"
+        ],
+        [
+          "ri",
+          "ra",
+          "mu",
+          "ra",
+          "na"
+        ],
+        [
+          "ri",
+          "ra",
+          "mu",
+          "ta",
+          "ni"
+        ],
+        [
+          "ri",
+          "ra",
+          "mu",
+          "ti"
+        ],
+        [
+          "ri",
+          "ta",
+          "ka",
+          "ra",
+          "na"
+        ],
+        [
+          "ri",
+          "ta",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        [
+          "ri",
+          "ta",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        [
+          "ri",
+          "ta",
+          "mu",
+          "na"
+        ],
+        [
+          "ri",
+          "ta",
+          "mu",
+          "ra",
+          "ni"
+        ],
+        [
+          "ri",
+          "ta",
+          "mu",
+          "ra",
+          "ti"
+        ],
+        [
+          "ri",
+          "ta",
+          "mu",
+          "ti"
+        ],
+        [
+          "sa",
+          "ka",
+          "pu"
+        ],
+        [
+          "sa",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        [
+          "sa",
+          "ka",
+          "ta",
+          "na"
+        ],
+        [
+          "sa",
+          "li",
+          "ni"
+        ],
+        [
+          "sa",
+          "li",
+          "ra",
+          "ni"
+        ],
+        [
+          "sa",
+          "li",
+          "ta",
+          "ni"
+        ],
+        [
+          "sa",
+          "li",
+          "ta",
+          "pu"
+        ],
+        [
+          "sa",
+          "ra",
+          "ka",
+          "pu"
+        ],
+        [
+          "sa",
+          "ra",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        [
+          "sa",
+          "ra",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        [
+          "sa",
+          "ra",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        [
+          "sa",
+          "ra",
+          "li",
+          "ra",
+          "ni"
+        ],
+        [
+          "sa",
+          "ra",
+          "li",
+          "ra",
+          "ti"
+        ],
+        [
+          "sa",
+          "ra",
+          "li",
+          "ta",
+          "ti"
+        ],
+        [
+          "sa",
+          "ra",
+          "li",
+          "ti"
+        ],
+        [
+          "sa",
+          "ta",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        [
+          "sa",
+          "ta",
+          "ka",
+          "ta",
+          "na"
+        ],
+        [
+          "sa",
+          "ta",
+          "ka",
+          "ti"
+        ],
+        [
+          "sa",
+          "ta",
+          "li",
+          "ni"
+        ],
+        [
+          "sa",
+          "ta",
+          "li",
+          "ra",
+          "ti"
+        ],
+        [
+          "sa",
+          "ta",
+          "li",
+          "ta",
+          "pu"
+        ],
+        [
+          "va",
+          "ka",
+          "na"
+        ],
+        [
+          "va",
+          "ka",
+          "pu"
+        ],
+        [
+          "va",
+          "ka",
+          "ta",
+          "na"
+        ],
+        [
+          "va",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        [
+          "va",
+          "li",
+          "pu"
+        ],
+        [
+          "va",
+          "li",
+          "ra",
+          "ni"
+        ],
+        [
+          "va",
+          "li",
+          "ta",
+          "pu"
+        ],
+        [
+          "va",
+          "li",
+          "ti"
+        ],
+        [
+          "va",
+          "ra",
+          "ka",
+          "ra",
+          "na"
+        ],
+        [
+          "va",
+          "ra",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        [
+          "va",
+          "ra",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        [
+          "va",
+          "ra",
+          "li",
+          "ni"
+        ],
+        [
+          "va",
+          "ra",
+          "li",
+          "ra",
+          "pu"
+        ],
+        [
+          "va",
+          "ra",
+          "li",
+          "ra",
+          "ti"
+        ],
+        [
+          "va",
+          "ra",
+          "li",
+          "ti"
+        ],
+        [
+          "va",
+          "ta",
+          "ka",
+          "pu"
+        ],
+        [
+          "va",
+          "ta",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        [
+          "va",
+          "ta",
+          "ka",
+          "ta",
+          "na"
+        ],
+        [
+          "va",
+          "ta",
+          "li",
+          "ni"
+        ],
+        [
+          "va",
+          "ta",
+          "li",
+          "ra",
+          "ni"
+        ],
+        [
+          "va",
+          "ta",
+          "li",
+          "ta",
+          "ni"
+        ],
+        [
+          "va",
+          "ta",
+          "li",
+          "ta",
+          "pu"
+        ]
+      ],
+      "reference": [
+        [
+          "ri",
+          "ka",
+          "na"
+        ],
+        [
+          "ri",
+          "ka",
+          "pu"
+        ],
+        [
+          "ri",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        [
+          "ri",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        [
+          "ri",
+          "mu",
+          "ni"
+        ],
+        [
+          "ri",
+          "mu",
+          "ra",
+          "na"
+        ],
+        [
+          "ri",
+          "mu",
+          "ta",
+          "na"
+        ],
+        [
+          "ri",
+          "mu",
+          "ti"
+        ],
+        [
+          "ri",
+          "ra",
+          "ka",
+          "ra",
+          "na"
+        ],
+        [
+          "ri",
+          "ra",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        [
+          "ri",
+          "ra",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        [
+          "ri",
+          "ra",
+          "mu",
+          "na"
+        ],
+        [
+          "ri",
+          "ra",
+          "mu",
+          "ra",
+          "ni"
+        ],
+        [
+          "ri",
+          "ra",
+          "mu",
+          "ra",
+          "ti"
+        ],
+        [
+          "ri",
+          "ra",
+          "mu",
+          "ta",
+          "ti"
+        ],
+        [
+          "ri",
+          "ta",
+          "ka",
+          "pu"
+        ],
+        [
+          "ri",
+          "ta",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        [
+          "ri",
+          "ta",
+          "ka",
+          "ta",
+          "na"
+        ],
+        [
+          "ri",
+          "ta",
+          "ka",
+          "ti"
+        ],
+        [
+          "ri",
+          "ta",
+          "mu",
+          "ra",
+          "na"
+        ],
+        [
+          "ri",
+          "ta",
+          "mu",
+          "ta",
+          "na"
+        ],
+        [
+          "ri",
+          "ta",
+          "mu",
+          "ta",
+          "ni"
+        ],
+        [
+          "sa",
+          "ka",
+          "na"
+        ],
+        [
+          "sa",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        [
+          "sa",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        [
+          "sa",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        [
+          "sa",
+          "li",
+          "pu"
+        ],
+        [
+          "sa",
+          "li",
+          "ra",
+          "ti"
+        ],
+        [
+          "sa",
+          "li",
+          "ta",
+          "ti"
+        ],
+        [
+          "sa",
+          "li",
+          "ti"
+        ],
+        [
+          "sa",
+          "ra",
+          "ka",
+          "ra",
+          "na"
+        ],
+        [
+          "sa",
+          "ra",
+          "ka",
+          "ta",
+          "na"
+        ],
+        [
+          "sa",
+          "ra",
+          "ka",
+          "ti"
+        ],
+        [
+          "sa",
+          "ra",
+          "li",
+          "ni"
+        ],
+        [
+          "sa",
+          "ra",
+          "li",
+          "ra",
+          "pu"
+        ],
+        [
+          "sa",
+          "ra",
+          "li",
+          "ta",
+          "pu"
+        ],
+        [
+          "sa",
+          "ta",
+          "ka",
+          "na"
+        ],
+        [
+          "sa",
+          "ta",
+          "ka",
+          "pu"
+        ],
+        [
+          "sa",
+          "ta",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        [
+          "sa",
+          "ta",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        [
+          "sa",
+          "ta",
+          "li",
+          "pu"
+        ],
+        [
+          "sa",
+          "ta",
+          "li",
+          "ra",
+          "ni"
+        ],
+        [
+          "sa",
+          "ta",
+          "li",
+          "ta",
+          "ni"
+        ],
+        [
+          "sa",
+          "ta",
+          "li",
+          "ti"
+        ],
+        [
+          "va",
+          "ka",
+          "ra",
+          "na"
+        ],
+        [
+          "va",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        [
+          "va",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        [
+          "va",
+          "li",
+          "ni"
+        ],
+        [
+          "va",
+          "li",
+          "ra",
+          "pu"
+        ],
+        [
+          "va",
+          "li",
+          "ra",
+          "ti"
+        ],
+        [
+          "va",
+          "li",
+          "ta",
+          "ti"
+        ],
+        [
+          "va",
+          "ra",
+          "ka",
+          "pu"
+        ],
+        [
+          "va",
+          "ra",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        [
+          "va",
+          "ra",
+          "ka",
+          "ta",
+          "na"
+        ],
+        [
+          "va",
+          "ra",
+          "ka",
+          "ti"
+        ],
+        [
+          "va",
+          "ra",
+          "li",
+          "ra",
+          "ni"
+        ],
+        [
+          "va",
+          "ra",
+          "li",
+          "ta",
+          "ni"
+        ],
+        [
+          "va",
+          "ra",
+          "li",
+          "ta",
+          "pu"
+        ],
+        [
+          "va",
+          "ta",
+          "ka",
+          "na"
+        ],
+        [
+          "va",
+          "ta",
+          "ka",
+          "ra",
+          "pu"
+        ],
+        [
+          "va",
+          "ta",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        [
+          "va",
+          "ta",
+          "ka",
+          "ta",
+          "ti"
+        ],
+        [
+          "va",
+          "ta",
+          "li",
+          "pu"
+        ],
+        [
+          "va",
+          "ta",
+          "li",
+          "ra",
+          "ti"
+        ],
+        [
+          "va",
+          "ta",
+          "li",
+          "ta",
+          "ti"
+        ],
+        [
+          "va",
+          "ta",
+          "li",
+          "ti"
+        ]
+      ],
+      "tuning": [
+        [
+          "ri",
+          "ka",
+          "ra",
+          "na"
+        ],
+        [
+          "ri",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        [
+          "ri",
+          "mu",
+          "ra",
+          "ni"
+        ],
+        [
+          "ri",
+          "mu",
+          "ta",
+          "ti"
+        ],
+        [
+          "ri",
+          "ra",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        [
+          "ri",
+          "ra",
+          "ka",
+          "ti"
+        ],
+        [
+          "ri",
+          "ra",
+          "mu",
+          "ta",
+          "na"
+        ],
+        [
+          "ri",
+          "ta",
+          "ka",
+          "na"
+        ],
+        [
+          "ri",
+          "ta",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        [
+          "ri",
+          "ta",
+          "mu",
+          "ni"
+        ],
+        [
+          "ri",
+          "ta",
+          "mu",
+          "ta",
+          "ti"
+        ],
+        [
+          "sa",
+          "ka",
+          "ra",
+          "na"
+        ],
+        [
+          "sa",
+          "ka",
+          "ti"
+        ],
+        [
+          "sa",
+          "li",
+          "ra",
+          "pu"
+        ],
+        [
+          "sa",
+          "ra",
+          "ka",
+          "na"
+        ],
+        [
+          "sa",
+          "ra",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        [
+          "sa",
+          "ra",
+          "li",
+          "pu"
+        ],
+        [
+          "sa",
+          "ra",
+          "li",
+          "ta",
+          "ni"
+        ],
+        [
+          "sa",
+          "ta",
+          "ka",
+          "ra",
+          "na"
+        ],
+        [
+          "sa",
+          "ta",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        [
+          "sa",
+          "ta",
+          "li",
+          "ra",
+          "pu"
+        ],
+        [
+          "sa",
+          "ta",
+          "li",
+          "ta",
+          "ti"
+        ],
+        [
+          "va",
+          "ka",
+          "ra",
+          "ti"
+        ],
+        [
+          "va",
+          "ka",
+          "ti"
+        ],
+        [
+          "va",
+          "li",
+          "ta",
+          "ni"
+        ],
+        [
+          "va",
+          "ra",
+          "ka",
+          "na"
+        ],
+        [
+          "va",
+          "ra",
+          "ka",
+          "ta",
+          "pu"
+        ],
+        [
+          "va",
+          "ra",
+          "li",
+          "pu"
+        ],
+        [
+          "va",
+          "ra",
+          "li",
+          "ta",
+          "ti"
+        ],
+        [
+          "va",
+          "ta",
+          "ka",
+          "ra",
+          "na"
+        ],
+        [
+          "va",
+          "ta",
+          "ka",
+          "ti"
+        ],
+        [
+          "va",
+          "ta",
+          "li",
+          "ra",
+          "pu"
+        ]
+      ]
+    },
+    "positional_classes": {
+      "bridges": [
+        "ra",
+        "ta"
+      ],
+      "closers": [
+        "na",
+        "ni",
+        "pu",
+        "ti"
+      ],
+      "cores": [
+        "ka",
+        "li",
+        "mu"
+      ],
+      "openers": [
+        "ri",
+        "sa",
+        "va"
+      ]
+    },
+    "round_robin_pattern": [
+      "reference",
+      "reference",
+      "tuning",
+      "evaluation",
+      "reference",
+      "evaluation",
+      "tuning",
+      "reference",
+      "evaluation",
+      "evaluation"
+    ],
+    "tokens": [
+      "va",
+      "ri",
+      "ka",
+      "mu",
+      "ti",
+      "na",
+      "sa",
+      "li",
+      "pu",
+      "ta",
+      "ra",
+      "ni"
+    ]
+  },
+  "protocol_scope": "isolated_synthetic_calibration_only",
+  "registry_file": "registry/registry_v2.yaml",
+  "registry_sha256": "3c1616b099e24344f26bd39605281e223a961fd6cda94807b16c69db1d6aeff5",
+  "runtime_config_sha256": {
+    ".python-version": "49a506dd32096b010d75205acf3430c9ae6c40351888129499e5a5e487126c93",
+    "pyproject.toml": "66e7151c621ba5f266b16a228f426f9c57cd61816c768b9824e646a80a4651e6"
+  },
+  "schema_version": "protocol-manifest/v2"
+}

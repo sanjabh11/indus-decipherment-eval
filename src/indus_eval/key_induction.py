@@ -17,15 +17,44 @@ def _objective(
     sequences: Sequence[Sequence[str]],
     assignment: dict[str, str],
     model: SyntheticNgramModel,
+    nll_cache: dict[tuple[str, ...], float] | None = None,
 ) -> float:
     """Return negative mean sequence NLL; higher values are better."""
 
     if not sequences:
         return -100.0
-    mean_nll = sum(
-        model.sequence_nll_bits(tokens) for tokens in _decode(sequences, assignment)
-    ) / len(sequences)
-    return -mean_nll
+    total_nll = 0.0
+    for signs in sequences:
+        tokens = tuple(assignment.get(sign, "<unk>") for sign in signs)
+        if nll_cache is None:
+            total_nll += model.sequence_nll_bits(tokens)
+        elif tokens not in nll_cache:
+            nll_cache[tokens] = model.sequence_nll_bits(tokens)
+            total_nll += nll_cache[tokens]
+        else:
+            total_nll += nll_cache[tokens]
+    return -total_nll / len(sequences)
+
+
+def frequency_seeded_initial_key(
+    sequences: Sequence[Sequence[str]],
+    model: SyntheticNgramModel,
+) -> dict[str, str]:
+    """Return the deterministic frequency-seeded starting key used in every fold."""
+
+    signs = sorted({sign for sequence in sequences for sign in sequence})
+    if not signs:
+        return {}
+    sign_counts = Counter(sign for sequence in sequences for sign in sequence)
+    token_frequency = sorted(
+        model.vocabulary,
+        key=lambda token: (-model.unigram_prob.get(token, 0.0), token),
+    )
+    ranked_signs = sorted(signs, key=lambda sign: (-sign_counts[sign], sign))
+    return {
+        sign: token_frequency[index % len(token_frequency)]
+        for index, sign in enumerate(ranked_signs)
+    }
 
 
 def induce_key_simulated_annealing(
@@ -49,17 +78,9 @@ def induce_key_simulated_annealing(
     if not signs:
         return {}
     rng = np.random.default_rng(seed)
-    sign_counts = Counter(sign for sequence in sequences for sign in sequence)
-    token_frequency = sorted(
-        model.vocabulary,
-        key=lambda token: (-model.unigram_prob.get(token, 0.0), token),
-    )
-    ranked_signs = sorted(signs, key=lambda sign: (-sign_counts[sign], sign))
-    assignment = {
-        sign: token_frequency[index % len(token_frequency)]
-        for index, sign in enumerate(ranked_signs)
-    }
-    current = _objective(sequences, assignment, model)
+    assignment = frequency_seeded_initial_key(sequences, model)
+    nll_cache: dict[tuple[str, ...], float] = {}
+    current = _objective(sequences, assignment, model, nll_cache)
     best_assignment = dict(assignment)
     best_score = current
 
@@ -73,7 +94,7 @@ def induce_key_simulated_annealing(
         else:
             first, second = (str(value) for value in rng.choice(signs, size=2, replace=False))
             candidate[first], candidate[second] = candidate[second], candidate[first]
-        candidate_score = _objective(sequences, candidate, model)
+        candidate_score = _objective(sequences, candidate, model, nll_cache)
         delta = candidate_score - current
         if delta >= 0.0 or rng.random() < math.exp(delta / max(temperature, 1e-9)):
             assignment = candidate
