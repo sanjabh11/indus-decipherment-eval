@@ -15,6 +15,8 @@ from indus_eval.phase5.null_power import (
 def test_clopper_pearson_bounds_and_validation() -> None:
     ub_0_200 = clopper_pearson_upper(0, 200, confidence=0.95)
     assert 0.014 < ub_0_200 < 0.016
+    ub_0_300 = clopper_pearson_upper(0, 300, confidence=0.95)
+    assert ub_0_300 < 0.0100
     assert clopper_pearson_upper(10, 10) == 1.0
     assert clopper_pearson_lower(0, 10) == 0.0
     assert clopper_pearson_lower(10, 10) > 0.7
