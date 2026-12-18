@@ -1,51 +1,57 @@
-# Manifund Project Pitch (Ready to Copy-Paste)
+# Manifund Proposal Reference Sheet (Audit-Reconciled — Write Final Text in Your Own Words)
+
+> **CRITICAL WARNING (Verified Dec 2026):** Manifund runs **Pangram** AI-writing detection on all proposals and displays a public `"Likely AI-generated"` banner on AI-written text (recomputed on edit). **Do NOT copy-paste this file verbatim.** Use these reconciled numbers, tiers, and answers to write your Manifund submission in your own voice.
 
 **Platform:** `https://manifund.org`  
-**Title:** `indus-decipherment-eval`: A Pre-Registered, Fail-Closed Statistical Referee for AI & Computational Script-Decipherment Claims  
-**Subtitle:** Stopping LLM decipherment mirages with frozen negative controls, multiplicity-safe e-values, and rights-verified historical benchmarks.  
-**Minimum Funding:** `$8,000`  
+**Title:** `indus-decipherment-eval`: Pre-Registered, Fail-Closed Statistical Referee Infrastructure for Short-Inscription & AI Decipherment Claims  
+**Minimum Funding:** `$8,000` (reconciled — zero shortfall)  
 **Target Funding:** `$18,000`  
-**Category Tags:** AI Evaluations, Open Science, Metascience, Digital Humanities
+**Category Tags:** AI Evaluations, Epistemics, Open Science, Metascience  
+**Prior 12-Month Funding for This Project:** `$0` (self-funded to date; disclose simultaneous Emergent Ventures application and commit to zero double-funding of overlapping items).
 
----
+## 1. Project Summary (Key Facts to Express in Your Own Voice)
 
-## Project Summary
+- Computational and LLM pipelines frequently propose decipherments of short ancient inscriptions (such as the Indus Valley script, mean ~3.7–4.5 signs) while combining hypothesis search, corpus selection, tuning, and evaluation in the same pipeline.
+- I built and open-sourced [`indus-decipherment-eval`](https://github.com/sanjabh11/indus-decipherment-eval) (MIT), an offline-first, deterministic evaluation harness separated into three distinct research products: (1) key-free structural diagnostics, (2) known-answer calibration controls, and (3) prospective independent claim evaluation behind a 9-gate authorization boundary.
+- **Already shipped & verified offline:** OSF Stage 1 pre-registration (`10.17605/OSF.IO/ZGH5M`), Zenodo (`10.5281/zenodo.25331629`), Software Heritage SWHID (`swh:1:rev:d1ad3c78...`), `ruff` clean, strict `mypy` (32 modules), **160 tests passing at 92.21% branch coverage**.
+- **Bounded calibration evidence (`--seed 42`, fixed block-8 permutation comparator):** Zero observed false positives across 5 tested synthetic controls (including bounded `B = 1000` swap-search: held-out `-0.0641`, `E = 3.78`) and a Japanese cross-language decoy (`-0.0034`, `E = 0.55`). Known-answer Sumerian Ur III (`74` groups, `4.3814`, `E = 1.35e5`), Vedic Sanskrit (`84` groups, `1.8747`, `E = 118.80`), and bounded Roman Latin (`LIST v1.2`, 2,500 inscriptions, `315` groups, `2.9662`, `E = 2.43e15`) pass `supported`—and hold even after dropping all post-truncation reference-prefix overlaps—with measured effects declining as 50% and 75% of reference sequences are replaced with random tokens of matching length. Neo-Assyrian Akkadian (`5/6` preflight gates, `26` eval groups `< 32`) fails closed to `inconclusive`; `CC-BY-NC-4.0` Greek and glyph-only Proto-Elamite block at preflight.
+- **Strict embargo:** Zero unverified Indus corpora (`M77`, `ICIT`, `ECIT`, `CISI`, `mayig`) or published Indus keys have been ingested or scored.
 
-Large language models and computational pipelines are generating a growing wave of unrefereed claims to have deciphered ancient scripts—most visibly the Indus Valley script. In late November 2026, a viral AI-assisted preprint claimed to read 150 Indus signs as Old Tamil; within days, independent replication tests showed the paper's main scoring test rewarded gibberish and negative controls, while its 150 signs covered 86.2% of sign occurrences (below the 89.5% baseline of simply taking the 150 most frequent signs).
+## 2. Goals & Methods (6-Month Controllable Roadmap: Jan–Jun 2027)
 
-The underlying failure is an evaluation-design flaw common across AI-for-science claims: the same pipeline that searches over hypotheses also chooses the evaluation slice, tunes hyperparameters, and reports unadjusted statistics across duplicate records.
+Phase 5 succeeds even if no Indus corpus clears legal rights by June 2027, because it delivers independently validated evaluation infrastructure:
 
-I have already built, tested, and open-sourced [`indus-decipherment-eval`](https://github.com/sanjabh11/indus-decipherment-eval) (MIT, `v0.3.1`), an offline-first, deterministic evaluation harness that separates exploratory search from a cryptographically frozen confirmatory referee. This grant funds **Phase 5**: independent epigrapher sign-crosswalk verification, lawful open-corpus rights clearance, sparse-alphabet structural scaling (`V > 1024`), and generalized referee adapters so any researcher or regrantor can audit computational decipherment claims mechanically.
+1. **Governance & Evidence Register (Phase 5A):** Claim-to-evidence register, reviewer charter, COI disclosure template, and statistical amendment policy.
+2. **Independent Epigrapher Crosswalk (Phase 5B):** Independent sign-inventory audit by complementary external reviewers (sign identity only—no linguistic readings), measuring merge/split disagreement and freezing a versioned crosswalk with bounded uncertainty.
+3. **Rights & Provenance Investigation (Phase 5C):** Written licensing verification for Indus, Linear A, and Proto-Elamite candidates without unauthorized ingestion.
+4. **Sparse-NSB Scaling & Declarative AI-Claim Adapters (Phases 5D–5E):** Sparse frequency-of-frequencies NSB estimator lifting the dense `V <= 1024` cap, plus declarative JSON candidate adapters (zero arbitrary code execution) and matched negative controls for testing LLM-generated claims on synthetic fixtures.
+5. **Large-Scale Null Simulation & Independent Replication (Phases 5F–5G):** Moving beyond 5 null trials (where the exact 95% upper bound on FPR is 45.1%) to a preregistered simulation matrix + clean-environment reproduction by external reviewers.
+6. **Publication & Open-Source Stewardship:** ALP 2027 methodology paper submission (preliminary deadline April 1, 2027) and building public history/adoption toward a provisional June 2027 JOSS eligibility checkpoint.
 
-## What Is Already Shipped (Verified & Reproducible)
+## 3. How We Will Know It Worked (Measurable Exit Gates)
 
-- **Public Code & CI (`v0.3.1`):** [github.com/sanjabh11/indus-decipherment-eval](https://github.com/sanjabh11/indus-decipherment-eval) — offline GitHub Actions CI green (`ruff`, strict `mypy` across 32 modules, **159 tests passing at 92.10% branch coverage**).
-- **Archival & Pre-Registration Quartet:**
-  - OSF Stage 1 Pre-Registration: [DOI `10.17605/OSF.IO/ZGH5M`](https://osf.io/zgh5m) (locked before blind Tier-2 scoring).
-  - Zenodo Archive (`v0.2.0`): `10.5281/zenodo.25331629`.
-  - Software Heritage SWHID: `swh:1:rev:d1ad3c78d11c07aa1a7229283bd52a351e4c9284`.
-- **Frozen Confirmatory Protocol (`registry_v3.yaml`, SHA-256 `e1a3692e...`):**
-  - Transitive connected-component clustering *before* prefix truncation or noise injection (prevents duplicate-seal/mould leakage).
-  - Four simultaneous gates for `supported`: `G >= 32` independent evaluation groups, group-clustered BCa lower bound `> 0.25` bits/token (4,096 resamples), exact within-line order advantage `>= 0.35` bits/token (defeats unigram/bag-of-signs illusions), and bounded-mean betting e-value `E >= 40` under online e-BH (`alpha = 0.05`, defending against swap-search up to `B = 1000`).
-  - Six-gate mechanical rights & leakage preflight (hard-blocking `CC-BY-NC` / NonCommercial and unlicensed corpora; mutation-tested zero annotation leakage).
-- **Verified Calibration Results (`--seed 42`, zero post-hoc tuning):**
-  - **0 false positives** across 5 synthetic negative controls (including `shuffle` under `B = 1000` swap-search: held-out `-0.0641`, `E = 3.78`) and a real Japanese cross-language decoy (`-0.0034`, `E = 0.55`).
-  - **Known historical positives pass & degrade monotonically:** Sumerian Ur III (`74` groups, `4.3814`, `E = 1.35e5`), Vedic Sanskrit (`84` groups, `1.8747`, `E = 118.80`), Roman Latin epigraphy (`LIST v1.2` bounded subset, `315` groups, `2.9662`, `E = 2.43e15`).
-  - **Fail-closed abstention works on real pitfalls:** Neo-Assyrian Akkadian (`ud_akkadian_riao`) drops to `26` independent groups after transitive clustering and abstains cleanly (`inconclusive`); `igcyr_v0_3_greek` (`CC-BY-NC-4.0`) and `proto_elamite_cdli` (1,330 `.eps` glyphs, zero ATF text) are blocked at preflight.
-- **Peer-Review Pipeline:** 4-page double-blind resource paper compiled in official ACL style for **ALP 2027 @ ACL Kyoto** (deadline April 1, 2027), with anonymized OSF link embedded.
+- Dense-vs-sparse NSB numerical equivalence within tolerance and memory independent of $V^2$.
+- Published false-positive rate uncertainty and statistical power/abstention curves across simulated group sizes, lengths, and search budgets.
+- Complete synthetic AI-claim evaluation workflow demonstrated with zero access to restricted corpora.
+- Signed independent crosswalk audit memorandum (or documented feasibility/disagreement report) and at least one clean-environment external reproduction receipt.
+- Zero violations of the 9-gate historical-evaluation embargo.
 
-## Why Funding Is Needed (6-Month Roadmap: Jan–Jun 2027)
+## 4. Reconciled Budget Tiers (Zero Shortfall at Minimum Tier)
 
-No Indus Valley corpus (`M77`, `ICIT`, `ECIT`, `CISI`, `mayig`) has been ingested or scored yet—they are hard-blocked in `phase4/preflight.py` until rights clearance and independent sign-crosswalk verification are documented. Funding unlocks the non-code and high-leverage engineering bottlenecks:
+| Line Item | Minimum (`$8,000`) | Target (`$18,000`) | Scope Difference |
+|---|---:|---:|---|
+| Independent epigraphic review | $4,000 | $6,000 | Min: focused feasibility/pilot crosswalk audit; Target: 2 full independent reviewers (subject to quotes). |
+| Corpus rights & provenance investigation | $500 | $3,500 | Min: initial licensing audit; Target: comprehensive written clearance & provenance package. |
+| Statistical engineering (sparse NSB + synthetic adapters) | $2,500 | $4,500 | Min: sparse NSB prototype + core JSON adapter; Target: full matched negative-control suite. |
+| Independent statistical replication & null simulations | $1,000 | $2,000 | Min: focused external review; Target: full simulation matrix + clean-environment replication. |
+| Publication preparation & ALP 2027 revisions | $0 | $1,500 | Target covers submission/reproducibility prep (Aug 2027 Kyoto travel is outside Jan–Jun). |
+| Contingency & reproducibility infrastructure | $0 | $500 | Archival and audit-artifact hosting. |
+| **Total** | **$8,000** | **$18,000** | **Every dollar accounted for in both tiers** |
 
-1. **Independent Epigrapher Crosswalk Audits ($6,000):** Stipends for two independent epigraphers to verify and sign off on a versioned sign-inventory crosswalk, preventing partisan sign-mapping bias.
-2. **Lawful Open-Corpus Rights Clearance ($3,500):** Securing explicit open licenses and ingesting clean text-bearing corpora (Indus + Linear A / Proto-Elamite ATF where available) passing all 6 preflight gates.
-3. **Sparse-NSB Scaling (`V > 1024`) & Generalized LLM-Claim Adapters ($4,500):** Extending the key-free structural estimator beyond 1,024 sign types and adding plug-in CLI adapters so researchers can submit any LLM-generated decipherment key for automated negative-control auditing.
-4. **Peer Review & Open-Source Sustainability ($4,000):** ALP 2027 Kyoto presentation/revisions, monthly maintenance releases, and JOSS submission (June 2027, after passing JOSS's 6-month public-history bar).
+## 5. Failure Modes & Mitigations (Honest Disclosure)
 
-*(At the `$8,000` minimum tier, funds go strictly to Deliverables 1 and 3—independent crosswalk audit + sparse-NSB & generalized LLM-claim referee adapters.)*
-
-## Risks & Mitigations
-
-- **Corpus rights delays:** If Indus rights clearance takes longer than 6 months, Deliverables 3 and 4 still ship a fully generalizable, peer-reviewed open-source referee applicable to Linear A, Proto-Elamite, and any short-inscription or LLM scientific-claim benchmark.
-- **Overclaiming risk:** The harness is strictly fail-closed and never emits decipherment verdicts in structural-only mode; every release is pre-registered and cryptographically hashed.
+- **Corpus rights refusal or delay:** Keep embargoed corpora blocked, document the refusal transparently, and deliver the full reusable infrastructure on synthetic and openly licensed benchmarks.
+- **Epigrapher disagreement or stipend shortfall:** Preserve disagreements explicitly as competing inventory mappings rather than forcing false consensus; obtain quotes before binding commitments.
+- **Statistical failure or insufficient power:** Publish the exact applicability envelope and abstention conditions; never weaken thresholds post hoc.
+- **Replication failure or ALP/JOSS rejection:** Preserve failed receipts publicly, diagnose and issue a corrected successor release, and return any unspent funds per Manifund terms.
+- **Compliance note (pre-acceptance):** Verify Indian income tax, foreign-contribution compliance, and legal-expense eligibility under the Manifund Model C agreement before withdrawing funds, and post mandatory quarterly progress updates every 3 months.

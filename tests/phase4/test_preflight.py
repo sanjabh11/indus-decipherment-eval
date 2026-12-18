@@ -38,7 +38,9 @@ def test_live_phase4_preflight_passes_and_blocks_igcyr() -> None:
     assert by_id["ud_sanskrit_vedic"]["status"] == "ingested"
     assert by_id["ud_sanskrit_vedic"]["gates_passed"] == 6
     assert by_id["ud_akkadian_riao"]["status"] == "ingested"
-    assert by_id["ud_akkadian_riao"]["gates_passed"] == 6
+    assert by_id["ud_akkadian_riao"]["gates_passed"] == 5
+    assert by_id["ud_akkadian_riao"]["realized_eval_groups"] == 26
+    assert by_id["ud_akkadian_riao"]["realized_verdict"] == "inconclusive"
     assert by_id["list_v1_2_latin"]["status"] == "ingested"
     assert by_id["list_v1_2_latin"]["gates_passed"] == 6
     assert by_id["proto_elamite_cdli"]["structural_only"] is True
@@ -133,6 +135,28 @@ def test_ingested_requires_all_six_gates_and_size_guard(tmp_path: Path) -> None:
             license_manifest=manifest,
             max_file_bytes=1024,
         )
+
+    low_group_gates = _valid_gates(True)
+    low_group_gates["sufficient_groups"] = False
+    entry["gates"] = low_group_gates
+    with pytest.raises(ValueError, match="realized_verdict='inconclusive'"):
+        evaluate_corpus_entry(
+            entry,
+            data_dir=tmp_path,
+            license_manifest=manifest,
+            max_file_bytes=1024,
+        )
+
+    entry["realized_verdict"] = "inconclusive"
+    entry["realized_eval_groups"] = 26
+    reconciled = evaluate_corpus_entry(
+        entry,
+        data_dir=tmp_path,
+        license_manifest=manifest,
+        max_file_bytes=1024,
+    )
+    assert reconciled["gates_passed"] == 5
+    assert reconciled["realized_verdict"] == "inconclusive"
 
 
 def test_phase4_cli_preflight_stdout(capsys: pytest.CaptureFixture[str]) -> None:

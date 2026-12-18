@@ -20,6 +20,8 @@ def test_cdli_conll_blocks_all_annotations(tmp_path: Path) -> None:
     )
     scrambled = (
         "#new_text=P100065\n"
+        "#tr.en: LEAKED_TRANSLATION\n"
+        "#note: LEAKED_NOTE\n"
         "# ID\tFORM\tSEGM\tXPOSTAG\tHEAD\tDEPREL\tMISC\n"
         "o.1.1\t1(u)\tSCRAMBLED_A\tVERB\t99\troot\tX=1\n"
         "o.1.2\tgin2\tSCRAMBLED_B\tADJ\t88\tobj\tY=2\n"
@@ -36,7 +38,7 @@ def test_cdli_conll_blocks_all_annotations(tmp_path: Path) -> None:
     assert r1[0].doc_id == "P100065"
     assert r1[0].tokens == ("1(u)", "gin2")
     assert r1[1].tokens == ("sze",)
-    assert "SEGM" in BLOCKED_CONLL_COLS
+    assert frozenset({"SEGM", "XPOSTAG", "HEAD", "DEPREL", "MISC"}) == BLOCKED_CONLL_COLS
 
 
 def test_conllu_mwt_surface_only_and_annotation_mutation(tmp_path: Path) -> None:
@@ -68,7 +70,10 @@ def test_conllu_mwt_surface_only_and_annotation_mutation(tmp_path: Path) -> None
     assert r1[0].doc_id == "n01001"
     # MWT surface FORM "wd.n" is kept; child tokens "wd" and "=n" are skipped
     assert r1[0].tokens == ("wd.n", "č̣(ṭ)")
-    assert "LEMMA" in BLOCKED_CONLLU_COLS
+    assert (
+        frozenset({"LEMMA", "UPOS", "XPOS", "FEATS", "HEAD", "DEPREL", "DEPS", "MISC"})
+        == BLOCKED_CONLLU_COLS
+    )
 
 
 def test_conllu_doc_grouping_prevents_sentence_leakage(tmp_path: Path) -> None:

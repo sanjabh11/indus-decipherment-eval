@@ -76,9 +76,15 @@ def evaluate_corpus_entry(
         }
 
     if status == "ingested":
-        failed = [g for g in REQUIRED_GATES if not bool(gates[g])]
-        if failed:
-            raise ValueError(f"{cid}: status=ingested but failed gates: {failed}")
+        non_group_gates = [g for g in REQUIRED_GATES if g != "sufficient_groups"]
+        failed_core = [g for g in non_group_gates if not bool(gates[g])]
+        if failed_core:
+            raise ValueError(f"{cid}: status=ingested but failed gates: {failed_core}")
+        if not bool(gates["sufficient_groups"]) and entry.get("realized_verdict") != "inconclusive":
+            raise ValueError(
+                f"{cid}: status=ingested with sufficient_groups=false requires "
+                "realized_verdict='inconclusive'"
+            )
         if not entry.get("pin_ref"):
             raise ValueError(f"{cid}: status=ingested requires non-empty pin_ref")
         cdir = data_dir / cid
@@ -111,7 +117,7 @@ def evaluate_corpus_entry(
             if sha256_bytes(raw) != finfo.get("sha256"):
                 raise ValueError(f"{cid}: SHA-256 mismatch on {fname}")
 
-    return {
+    res = {
         "corpus_id": cid,
         "spdx": spdx,
         "wave": entry.get("wave"),
@@ -121,6 +127,11 @@ def evaluate_corpus_entry(
         "gates_passed": sum(bool(gates[g]) for g in REQUIRED_GATES),
         "gates_total": len(REQUIRED_GATES),
     }
+    if "realized_verdict" in entry:
+        res["realized_verdict"] = entry["realized_verdict"]
+    if "realized_eval_groups" in entry:
+        res["realized_eval_groups"] = entry["realized_eval_groups"]
+    return res
 
 
 def run_phase4_preflight(

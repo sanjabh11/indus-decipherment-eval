@@ -5,8 +5,18 @@ from __future__ import annotations
 import json
 from pathlib import Path
 
-from indus_eval.empirical.engine import transitive_split
-from indus_eval.phase4.parsers import load_phase4_corpus, parse_phase4_conllu, parse_phase4_jsonl
+from indus_eval.empirical.engine import (
+    PartitionedCorpus,
+    apply_target_truncation,
+    evaluate_empirical_corpus,
+    transitive_split,
+)
+from indus_eval.phase4.parsers import (
+    BLOCKED_CONLLU_COLS,
+    load_phase4_corpus,
+    parse_phase4_conllu,
+    parse_phase4_jsonl,
+)
 from indus_eval.phase4.preflight import PHASE4_DATA_DIR, REG_DIR, sha256_bytes
 from indus_eval.phase4.runner import run_phase4_wave1
 
@@ -22,14 +32,27 @@ def test_phase4_jsonl_zero_extra_field_leakage(tmp_path: Path) -> None:
                 "doc_id": "Italia::Roma",
                 "line_id": "1",
                 "tokens": ["dis", "manibus", "sacrum"],
+                "lemma": "LEAKED",
+                "upos": "NOUN",
+                "feats": "Case=Dat",
                 "translation": "LEAKED",
+                "gloss": "LEAKED",
                 "editorial_note": "LEAKED",
             }
         )
         + "\n",
         encoding="utf-8",
     )
-    assert parse_phase4_jsonl(p1, "list_v1_2_latin") == parse_phase4_jsonl(p2, "list_v1_2_latin")
+    r1 = parse_phase4_jsonl(p1, "list_v1_2_latin")
+    r2 = parse_phase4_jsonl(p2, "list_v1_2_latin")
+    assert r1 == r2
+    p3 = tmp_path / "changed_token.jsonl"
+    p3.write_text(
+        json.dumps({"doc_id": "Italia::Roma", "line_id": "1", "tokens": ["dis", "manibus"]})
+        + "\n",
+        encoding="utf-8",
+    )
+    assert parse_phase4_jsonl(p3, "list_v1_2_latin") != r1
 
 
 def test_phase4_conllu_zero_annotation_leakage_and_mwt(tmp_path: Path) -> None:
@@ -45,12 +68,14 @@ def test_phase4_conllu_zero_annotation_leakage_and_mwt(tmp_path: Path) -> None:
     )
     mutated = (
         "# sent_id = 71508_1\n"
+        "# text = LEAKED_TRANSLATION_COMMENT\n"
+        "# gloss = LEAKED_GLOSS\n"
         "# citation_text=KauśS\n"
         "# citation_chapter=7, 3\n"
         "1-2\tathaiva\tMUT\tMUT\tMUT\tMUT\t99\tMUT\tMUT\tMUT\n"
-        "1\tatha\tMUT\tMUT\tMUT\tMUT\t99\tMUT\tMUT\tMUT\n"
-        "2\teva\tMUT\tMUT\tMUT\tMUT\t99\tMUT\tMUT\tMUT\n"
-        "2.1\tEMPTY\tMUT\tMUT\tMUT\tMUT\t99\tMUT\tMUT\tMUT\n"
+        "1\tDIFF_CHILD_1\tMUT\tMUT\tMUT\tMUT\t99\tMUT\tMUT\tMUT\n"
+        "2\tDIFF_CHILD_2\tMUT\tMUT\tMUT\tMUT\t99\tMUT\tMUT\tMUT\n"
+        "2.1\tEMPTY_MUT\tMUT\tMUT\tMUT\tMUT\t99\tMUT\tMUT\tMUT\n"
         "3\tsomaḥ\tMUT\tMUT\tMUT\tMUT\t99\tMUT\tMUT\tMUT\n\n"
     )
     p1 = tmp_path / "base.conllu"
@@ -64,6 +89,10 @@ def test_phase4_conllu_zero_annotation_leakage_and_mwt(tmp_path: Path) -> None:
     assert len(r1) == 1
     assert r1[0].doc_id == "KauśS::7, 3"
     assert r1[0].tokens == ("athaiva", "somaḥ")
+    assert (
+        frozenset({"LEMMA", "UPOS", "XPOS", "FEATS", "HEAD", "DEPREL", "DEPS", "MISC"})
+        == BLOCKED_CONLLU_COLS
+    )
 
 
 def test_wave1_real_doc_stem_grouping_and_eval_group_counts() -> None:
@@ -165,3 +194,41 @@ def test_run_phase4_wave1_isolated_mini_bundle(tmp_path: Path) -> None:
     assert "mini_vedic" in card["empirical"]
     assert (out_dir / "manifest.json").is_file()
     assert (out_dir / "tables" / "phase4_wave1_ladder.tex").is_file()
+
+
+def test_post_truncation_overlap_sensitivity_tier2_positives() -> None:
+    """Tier-2 positives remain supported after dropping post-truncation prefix overlaps."""
+    for cid in ("ud_sanskrit_vedic", "list_v1_2_latin"):
+        recs = load_phase4_corpus(cid, PHASE4_DATA_DIR)
+        part = transitive_split(recs, seed=42)
+        trunc_eval, _ = apply_target_truncation(part.evaluation, seed=42)
+        ref_prefixes = {
+            r.tokens[:k]
+            for r in part.reference
+            for k in range(1, min(9, len(r.tokens) + 1))
+        }
+        filtered_eval = tuple(
+            orig
+            for orig, tr in zip(part.evaluation, trunc_eval, strict=True)
+            if tr.tokens not in ref_prefixes
+        )
+        assert len(filtered_eval) >= 32
+        filtered_part = PartitionedCorpus(
+            corpus_id=part.corpus_id,
+            reference=part.reference,
+            tuning=part.tuning,
+            evaluation=filtered_eval,
+            component_count=part.component_count,
+            largest_component=part.largest_component,
+        )
+        res, _ = evaluate_empirical_corpus(
+            filtered_part,
+            noise_pct=0,
+            truncate_target=True,
+            seed=42,
+        )
+        assert res["status"] == "supported"
+        assert res["groups"] >= 32
+        assert res["bca"][0] > 0.25
+        assert res["order_advantage"] >= 0.35
+        assert res["e"] >= 40.0

@@ -1,58 +1,48 @@
-# Public Proof Note — Ready-to-Post Distribution Pack
+# Public Proof Note — Ready-to-Post Distribution Pack (Audit-Reconciled)
 
-Use this pack alongside `docs/public/neutral_referee_note.md` (your ~950-word flagship essay). Every number below is verified against `v0.3.1` (`--seed 42`) and the public Dec 3, 2026 replication report.
+Use this pack alongside `docs/public/neutral_referee_note.md`. Every number and scope boundary below is reconciled against the post-audit codebase (`160 passed`, `92.21%` branch coverage, `--seed 42`).
 
----
+## 1. LinkedIn Post (~205 words)
 
-## 1. LinkedIn Post (~210 words)
+Computational claims announcing that an undeciphered ancient script—most often the Indus Valley script—has been cracked appear regularly. A recurring methodological defect undermines many automated pipelines on short inscriptions: the same system that searches for a sign-to-sound key also selects the evaluation slice, tunes hyperparameters, and grades itself without negative controls or multiplicity adjustment.
 
-Every few months, a new computational or AI claim announces that the Indus Valley script has been deciphered. In late November 2026, an AI-assisted preprint claimed to read 150 Indus signs as Old Tamil—only for independent replication tests days later to show the main test rewarded gibberish, exact picture matches favored Sanskrit over Tamil, and the 150 signs covered 86.2% of occurrences (below the 89.5% baseline of simply taking the 150 most frequent signs).
+Instead of publishing another decipherment claim, I built and open-sourced `indus-decipherment-eval` (MIT): an offline-first, pre-registered, fail-closed evaluation harness.
 
-The real bottleneck in ancient-script research isn't a shortage of hypotheses. It's that the same pipeline searching for a sign-to-sound key is also grading itself—without negative controls, duplicate-seal clustering, or multiplicity control.
+Before Tier-2 known-answer calibration, the statistical thresholds were frozen on OSF (DOI: 10.17605/OSF.IO/ZGH5M). Under locked thresholds against a fixed block-8 permutation comparator:
+- Zero observed false positives across 5 tested synthetic negative controls (including bounded B=1000 swap-search) and a Japanese cross-language decoy.
+- Known-answer Sumerian Ur III, Vedic Sanskrit, and Roman Latin (bounded 2,500-inscription LIST v1.2 subset) controls pass `supported`—and remain `supported` even after dropping all post-truncation reference-prefix overlaps—while their effects decline as 50% and 75% of reference sequences are replaced with random tokens.
+- Neo-Assyrian Akkadian fails closed to `inconclusive` at 26 evaluation groups (< 32 floor); CC-BY-NC Greek and glyph-only Proto-Elamite block at preflight.
+- Zero unverified Indus corpora (`M77`/`ICIT`/`ECIT`/`CISI`/`mayig`) have been ingested or scored.
 
-So instead of publishing another decipherment claim, I built and open-sourced `indus-decipherment-eval` (MIT, v0.3.1): an offline-first, pre-registered, fail-closed neutral referee.
-
-Before touching unseen Tier-2 corpora, I froze the statistical rules on OSF (DOI: 10.17605/OSF.IO/ZGH5M). Under locked thresholds:
-- Zero false positives across 5 synthetic negative controls (including 1,000-swap search attacks) and a Japanese cross-language decoy.
-- Known positives—Sumerian Ur III, Vedic Sanskrit, and Roman Latin epigraphy—pass and degrade monotonically under key noise.
-- Neo-Assyrian Akkadian fails closed to `inconclusive` once transitive clustering reveals only 26 independent groups (< 32 floor).
-- Zero unverified Indus corpora have been scored; they remain hard-blocked until lawful rights and independent sign crosswalks exist.
-
-Full note & code: https://github.com/sanjabh11/indus-decipherment-eval
-
----
+Code & full note: https://github.com/sanjabh11/indus-decipherment-eval
 
 ## 2. X / Twitter Thread (4 Posts)
 
 **Post 1/4**
-Every few months, an AI or statistical paper claims to crack the Indus Valley script—and collapses days later under basic negative controls.
+Computational claims to have deciphered short ancient scripts keep stumbling on the same methodological flaw: the pipeline searching for a sign-to-sound key is also grading itself.
 
-The problem isn't a shortage of hypotheses. It's that the same pipeline searching for a key also grades it.
-
-I built an open-source, pre-registered, fail-closed neutral referee to fix that: https://github.com/sanjabh11/indus-decipherment-eval
+I built an open-source, pre-registered, fail-closed referee harness to separate search from verification: https://github.com/sanjabh11/indus-decipherment-eval
 
 **Post 2/4**
-To pass `indus-decipherment-eval` (v0.3.1, MIT), a proposed sign-to-token key must clear 4 locked gates simultaneously (OSF Stage 1 DOI: 10.17605/OSF.IO/ZGH5M):
-- >= 32 independent transitive source groups (no duplicate-seal leakage)
+To earn `supported` under frozen `v3` thresholds (OSF Stage 1 DOI: 10.17605/OSF.IO/ZGH5M), a candidate mapping must clear 4 gates against a fixed block-8 permutation comparator:
+- >= 32 independent source-clustered eval groups
 - Clustered BCa lower bound > 0.25 bits/tok
-- Exact within-line order advantage >= 0.35 bits/tok (blocks bag-of-signs illusions)
-- Multiplicity-safe e-value >= 40 under online e-BH
+- Exact within-line order advantage >= 0.35 bits/tok
+- Betting e-value >= 40 under online e-BH
 
 **Post 3/4**
-Blind Tier-2 calibration under locked thresholds (zero post-hoc tuning, 159 tests, 92.1% branch coverage):
-- 0 false positives across 5 synthetic attacks (up to B=1000 swap-search) + Japanese decoy
-- Sumerian Ur III, Vedic Sanskrit, and Roman Latin (LIST v1.2) pass and degrade monotonically with noise
-- Akkadian RIAO fails closed (`inconclusive`) at 26 groups; CC-BY-NC Greek & glyph-only Proto-Elamite block at preflight
+Pre-registered locked-threshold Tier-2 known-answer calibration (zero post-hoc threshold tuning; 160 tests, 92.2% branch coverage):
+- 0 observed false positives across 5 tested synthetic controls (up to B=1000 swap-search) + Japanese decoy
+- Vedic Sanskrit & Roman Latin (2,500-record LIST v1.2 subset) pass `supported` (and hold after post-truncation prefix-overlap removal), declining under 50%/75% reference-sequence random-token corruption
+- Akkadian RIAO fails closed (`inconclusive`, 26 groups); CC-BY-NC Greek & glyph-only Proto-Elamite block at preflight
 
 **Post 4/4**
-Important scope boundary: zero Indus corpora (`M77`/`ICIT`/`ECIT`/`CISI`/`mayig`) have been ingested or scored. They stay hard-blocked in preflight until lawful rights clearance and independent epigrapher sign crosswalks are documented.
+Strict scope boundary: zero Indus corpora (`M77`/`ICIT`/`ECIT`/`CISI`/`mayig`) or published Indus keys have been ingested or scored. They stay hard-blocked until independent epigrapher sign crosswalks and written corpus rights exist.
 
-Neutrality only works if the referee refuses to take shortcuts. Full methodology note + reproducible CLI in the repo.
-
----
+Full methodology note & reproducible offline CLI in the repo.
 
 ## 3. GitHub Discussions / Substack Title & Subtitle
 
-- **Title:** Why AI Decipherment Claims Fail Basic Negative Controls—And How a Frozen Referee Fixes It
-- **Subtitle:** Building a pre-registered, fail-closed evaluation harness for short ancient inscriptions (with blind calibration across Sumerian, Vedic Sanskrit, Akkadian, and Roman Latin—and zero shortcuts on the Indus script).
+- **Title:** Why Computational Decipherment Claims Fail Basic Negative Controls—And How a Frozen Referee Helps
+- **Subtitle:** Building a pre-registered, fail-closed evaluation harness for short ancient inscriptions—with known-answer calibration across Sumerian, Vedic Sanskrit, Akkadian, and Roman Latin, and a hard embargo on unverified Indus corpora.
 - **Body:** Copy directly from `docs/public/neutral_referee_note.md`.

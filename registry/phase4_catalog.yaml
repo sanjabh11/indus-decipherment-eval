@@ -63,13 +63,18 @@ tier2_corpora:
   vendored_splits:
   - test
   status: ingested
+  realized_eval_groups: 26
+  realized_verdict: inconclusive
+  reconciliation_note: Preflight saw 137 components prior to transitive clustering;
+    a 517-sentence royal-inscription component leaves 26 eval groups (< 32), so
+    confirmatory evaluation fails closed to inconclusive (insufficient_groups).
   gates:
     authorization: true
     rights: true
     pinned_source: true
     independent_review: true
     lineage_preflight: true
-    sufficient_groups: true
+    sufficient_groups: false
 - corpus_id: list_v1_2_latin
   upstream_source: zenodo:10.5281/zenodo.10473706
   etl_source: github:sdam-au/LI_ETL

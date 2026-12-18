@@ -28,8 +28,8 @@ All commands emit canonical, byte-identical bundles (`audit_card.json`, `audit_c
 | **v3 Full Grid** | `uv run --offline --frozen python -m indus_eval.v3_cli audit-calibration-v3 --seed 42 --full-grid --search-sweep --diagnostics --out artifacts/v3` | `55eece7d965e294fa32de551cdcc970a42ca7809300a4b802cf8b9acc1237125` |
 | **3B Empirical (Tier 1)** | `uv run --offline --frozen python -m indus_eval.empirical.cli audit-empirical --seed 42 --out artifacts/empirical` | `6898fbe711e91016b507d30cd0f28cdcaeeae52f437e3e5b900c6c6c36cd9ff0` |
 | **3B Gate** | `uv run --offline --frozen python -m indus_eval.empirical.cli gate` | Verifies `registry_v3.yaml` (`e1a3692e...`), `empirical_v3b.yaml`, and `LICENSE_MANIFEST.json` |
-| **Phase 4 Preflight** | `uv run --offline --frozen python -m indus_eval.phase4.cli preflight` | Verifies 6-gate rights, anti-NC blocks, `phase4_catalog.yaml` (`805ee2f9...`), and frozen Indus gate |
-| **Phase 4 Blind Tier 2** | `uv run --offline --frozen python -m indus_eval.phase4.cli audit-phase4 --seed 42 --out artifacts/phase4_wave12` | `bc4c38a9934cad7e2e4ef156206709f799629c8864b7ce55ca1bfcc015d24bfd` |
+| **Phase 4 Preflight** | `uv run --offline --frozen python -m indus_eval.phase4.cli preflight` | Verifies 6-gate rights, anti-NC blocks, `phase4_catalog.yaml` (`7250dbfa...`), Akkadian reconciliation (`5/6`), and frozen Indus gate |
+| **Phase 4 Blind Tier 2** | `uv run --offline --frozen python -m indus_eval.phase4.cli audit-phase4 --seed 42 --out artifacts/phase4_wave12` | Held-out oracle-key calibration (`ud_sanskrit_vedic`, `ud_akkadian_riao`, `list_v1_2_latin`) |
 
 See [docs/EXECUTION_STATUS_V020.md](docs/EXECUTION_STATUS_V020.md) and [docs/PHASE4_PREREGISTRATION_PLAN.md](docs/PHASE4_PREREGISTRATION_PLAN.md) for the boundary between the frozen Stage 1 specification ([docs/REGISTERED_REPORT_STAGE1_V3.md](docs/REGISTERED_REPORT_STAGE1_V3.md)) and executed empirical runs.
 
@@ -48,9 +48,9 @@ Repository source code (`src/indus_eval/`, `tests/`) is **MIT-licensed** (`159` 
 | `japanese_pud` | Cross-language unrelated decoy (`1,000` sents) | `CC-BY-SA-3.0` | `unsupported` (`99` eval groups, `0` false positives) |
 | `cattle_brands` | Non-linguistic ownership marks | `MISSING` | `preflight_blocked` (missing GitHub `LICENSE`, fail-closed) |
 
-### Tier-2 Blind Calibration (`v0.3.0`, `data/phase4/`, Pre-Registered OSF `10.17605/OSF.IO/ZGH5M`)
+### Tier-2 Held-Out Oracle Calibration (`v0.3.0`, `data/phase4/`, Pre-Registered OSF `10.17605/OSF.IO/ZGH5M`)
 
-Executed under frozen `registry_v3.yaml` thresholds with zero post-hoc tuning (`lower_bca > 0.25`, `order_advantage >= 0.35`, `E >= 40`, `min_groups >= 32`):
+Executed under frozen `registry_v3.yaml` thresholds with zero post-hoc tuning (`lower_bca > 0.25`, `order_advantage >= 0.35`, `E >= 40`, `min_groups >= 32`) using identity surface mappings against deterministic block-8 comparator keys (post-truncation reference-prefix overlap sensitivity also holds: `78` Vedic groups and `269` Latin groups remain `supported`):
 
 | Corpus | Typology | License | Eval Groups | Effect (bits/tok) | 95% BCa | Order Adv | E-value | Verdict |
 |---|---|---|---:|---:|---|---:|---:|---|
