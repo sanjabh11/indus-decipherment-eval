@@ -11,7 +11,7 @@ import pytest
 
 from indus_eval.empirical.engine import PartitionedCorpus
 from indus_eval.empirical.parsers import EmpiricalRecord
-from indus_eval.phase5 import leakage_audit, search_control
+from indus_eval.phase5 import ablation, cli, leakage_audit, search_control
 from indus_eval.phase5.ablation import plain_grouped_holdout_decision, run_ablation_benchmark
 from indus_eval.phase5.cli import main as phase5_main
 from indus_eval.phase5.ebh_ledger import (
@@ -21,7 +21,10 @@ from indus_eval.phase5.ebh_ledger import (
     run_ebh_sequence_test,
 )
 from indus_eval.phase5.leakage_audit import run_post_transformation_leakage_audit
-from indus_eval.phase5.search_control import run_symmetric_search_control
+from indus_eval.phase5.search_control import (
+    run_matched_capacity_search,
+    run_symmetric_search_control,
+)
 
 
 def test_persistent_ebh_ledger_family_scoping_dedup_and_retroactive_replay(tmp_path: Path) -> None:
@@ -225,3 +228,122 @@ def test_phase5_cli_audit_phase5e_seals_ledger_in_manifest(
     assert "Symmetric Tuning-Only Swap Search" in (out_dir / "audit_card.md").read_text()
     with pytest.raises(ValueError, match="new or empty"):
         phase5_main(["audit-phase5e", "--seed", "42", "--out", str(out_dir)])
+
+
+def test_ebh_ledger_error_paths_and_multifamily_replay(tmp_path: Path) -> None:
+    # Blank lines are ignored; malformed JSONL records fail closed.
+    blank_ok = tmp_path / "blank_ok.jsonl"
+    blank_ok.write_text(
+        '\n{"claim_id":"c1","claim_family":"f1","position_t":1,"e_value":45.0}\n\n',
+        encoding="utf-8",
+    )
+    assert len(read_ledger(blank_ok)) == 1
+    assert len(replay_ledger(blank_ok)) == 1
+
+    malformed = tmp_path / "malformed.jsonl"
+    malformed.write_text('["not", "a", "dict"]\n', encoding="utf-8")
+    with pytest.raises(ValueError, match="malformed"):
+        read_ledger(malformed)
+
+    with pytest.raises(ValueError, match="alpha"):
+        replay_ledger(blank_ok, alpha=0.1)
+
+    dup = tmp_path / "dup.jsonl"
+    dup.write_text(
+        '{"claim_id":"c1","claim_family":"f1","position_t":1,"e_value":45.0}\n'
+        '{"claim_id":"c1","claim_family":"f1","position_t":2,"e_value":50.0}\n',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="duplicate"):
+        replay_ledger(dup)
+
+    non_mono = tmp_path / "non_mono.jsonl"
+    non_mono.write_text(
+        '{"claim_id":"c1","claim_family":"f1","position_t":2,"e_value":45.0}\n',
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="non-monotonic"):
+        replay_ledger(non_mono)
+
+    # Multi-family replay with claim_family=None preserves insertion order.
+    multi = tmp_path / "multi.jsonl"
+    append_claim(multi, claim_id="a1", claim_family="fam_a", e_value=50.0)
+    append_claim(multi, claim_id="b1", claim_family="fam_b", e_value=10.0)
+    replayed_all = replay_ledger(multi, claim_family=None)
+    assert [(r["claim_family"], r["claim_id"]) for r in replayed_all] == [
+        ("fam_a", "a1"),
+        ("fam_b", "b1"),
+    ]
+
+    # Pre-existing ledger is unlinked cleanly by run_ebh_sequence_test.
+    preexisting = tmp_path / "preexisting.jsonl"
+    preexisting.write_text("stale\n", encoding="utf-8")
+    assert run_ebh_sequence_test(preexisting)["passed"] is True
+
+
+def test_leakage_audit_and_ablation_error_paths(monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(leakage_audit, "run_phase4_preflight", lambda **_: {"corpora": []})
+    with pytest.raises(ValueError, match="pinned Tier-2"):
+        run_post_transformation_leakage_audit(seed=42)
+
+    with pytest.raises(ValueError, match="unknown"):
+        ablation._count_verdicts([{"full_status": "bogus"}], "full")
+
+
+def test_search_control_and_cli_error_paths(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    with pytest.raises(ValueError, match="ascending"):
+        run_matched_capacity_search(budgets=())
+    with pytest.raises(ValueError, match="ascending"):
+        run_matched_capacity_search(budgets=(0,))
+    with pytest.raises(ValueError, match="ascending"):
+        run_matched_capacity_search(budgets=(100, 50))
+
+    with pytest.raises(ValueError, match="10,000"):
+        run_symmetric_search_control(budgets=(0,))
+    with pytest.raises(ValueError, match="10,000"):
+        run_symmetric_search_control(budgets=(10_001,))
+
+    existing_file = tmp_path / "not_a_dir"
+    existing_file.write_text("x", encoding="utf-8")
+    with pytest.raises(ValueError, match="new or empty"):
+        phase5_main(["audit-phase5e", "--seed", "42", "--out", str(existing_file)])
+
+    monkeypatch.setattr(
+        cli,
+        "run_phase5d_suite",
+        lambda **_: (
+            {
+                "passed": False,
+                "null_suite": {"clopper_pearson_95_ub": 0.05},
+                "slot_grammar": {"status": "supported"},
+            },
+            "0" * 64,
+        ),
+    )
+    assert phase5_main(["audit-phase5d", "--out", str(tmp_path / "fail5d")]) == 1
+
+    monkeypatch.setattr(
+        cli,
+        "run_phase5e_suite",
+        lambda **_: (
+            {
+                "passed": False,
+                "null_suite": {"clopper_pearson_95_ub": 0.05},
+                "ebh_sequence": {"thresholds": [40.0]},
+                "ablation": {
+                    "methods": {
+                        "full": {
+                            "false_support_rate": 0.1,
+                            "explicit_rejection_rate": 0.4,
+                            "abstention_rate": 0.5,
+                        }
+                    }
+                },
+                "leakage_audit": {"latin_rescore_verified": False},
+            },
+            "0" * 64,
+        ),
+    )
+    assert phase5_main(["audit-phase5e", "--out", str(tmp_path / "fail5e")]) == 1
