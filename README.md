@@ -29,13 +29,13 @@ All commands emit canonical, byte-identical bundles (`audit_card.json`, `audit_c
 | **3B Empirical (Tier 1)** | `uv run --offline --frozen python -m indus_eval.empirical.cli audit-empirical --seed 42 --out artifacts/empirical` | `6898fbe711e91016b507d30cd0f28cdcaeeae52f437e3e5b900c6c6c36cd9ff0` |
 | **3B Gate** | `uv run --offline --frozen python -m indus_eval.empirical.cli gate` | Verifies `registry_v3.yaml` (`e1a3692e...`), `empirical_v3b.yaml`, and `LICENSE_MANIFEST.json` |
 | **Phase 4 Preflight** | `uv run --offline --frozen python -m indus_eval.phase4.cli preflight` | Verifies 6-gate rights, anti-NC blocks, `phase4_catalog.yaml` (`7250dbfa...`), Akkadian reconciliation (`5/6`), and frozen Indus gate |
-| **Phase 4 Blind Tier 2** | `uv run --offline --frozen python -m indus_eval.phase4.cli audit-phase4 --seed 42 --out artifacts/phase4_wave12` | Held-out oracle-key calibration (`ud_sanskrit_vedic`, `ud_akkadian_riao`, `list_v1_2_latin`) |
+| **Phase 4 Held-Out Tier 2** | `uv run --offline --frozen python -m indus_eval.phase4.cli audit-phase4 --seed 42 --out artifacts/phase4_wave12` | Held-out oracle-key calibration (`ud_sanskrit_vedic`, `ud_akkadian_riao`, `list_v1_2_latin`) |
 
-See [docs/EXECUTION_STATUS_V020.md](docs/EXECUTION_STATUS_V020.md) and [docs/PHASE4_PREREGISTRATION_PLAN.md](docs/PHASE4_PREREGISTRATION_PLAN.md) for the boundary between the frozen Stage 1 specification ([docs/REGISTERED_REPORT_STAGE1_V3.md](docs/REGISTERED_REPORT_STAGE1_V3.md)) and executed empirical runs.
+See [docs/EXECUTION_STATUS_V020.md](docs/EXECUTION_STATUS_V020.md), [docs/PHASE4_PREREGISTRATION_PLAN.md](docs/PHASE4_PREREGISTRATION_PLAN.md), [docs/phase5/CLAIM_LEDGER.md](docs/phase5/CLAIM_LEDGER.md), and [docs/phase5/INDUS_GATE_POLICY.md](docs/phase5/INDUS_GATE_POLICY.md) for the boundary between the frozen Stage 1 specification ([docs/REGISTERED_REPORT_STAGE1_V3.md](docs/REGISTERED_REPORT_STAGE1_V3.md)), executed empirical runs, and the Phase 5 Indus hard gate.
 
 ## License Boundary & Empirical Portfolio
 
-Repository source code (`src/indus_eval/`, `tests/`) is **MIT-licensed** (`159` tests passing, `92.10%` branch coverage, `>= 85%` gate; `0` ruff/mypy issues across `32` source files). Vendored empirical datasets are strictly segregated under `data/empirical/<corpus_id>/` (Tier 1) and `data/phase4/<corpus_id>/` (Tier 2) with upstream `LICENSE` files and SHA-256 manifests (zero `-NC` or restricted corpora).
+Repository source code (`src/indus_eval/`, `tests/`) is **MIT-licensed** (`160` tests passing, `92.21%` branch coverage, `>= 85%` gate; `0` ruff and `mypy src/` issues across `32` source files). Vendored empirical datasets are strictly segregated under `data/empirical/<corpus_id>/` (Tier 1) and `data/phase4/<corpus_id>/` (Tier 2) with upstream `LICENSE` files and SHA-256 manifests (zero `-NC` or restricted corpora).
 
 ### Tier-1 Empirical Calibration Proof (`v0.2.0`, `data/empirical/`)
 
@@ -70,4 +70,4 @@ In accordance with JOSS and ACL transparency norms, the human maintainer owns th
 
 - **Zero Indus Script Scoring:** No Indus corpora (`M77`, `ICIT`, `ECIT`, `CISI`, `mayig`) or published Indus decipherment keys have been ingested or scored.
 - **Oracle Calibration Only:** Empirical positives establish harness sensitivity on known languages; they do not demonstrate blind decipherment of an undeciphered script.
-- **Archival Provenance:** `v0.2.0` is archived on Zenodo (DOI: `10.5281/zenodo.25331629`), Software Heritage (`swh:1:rev:d1ad3c78d11c07aa1a7229283bd52a351e4c9284`, dir `swh:1:dir:fdb1833e6e610a77bb385f43eb476aabc65bc5e2`, visit `2026-12-17T14:07:45Z`), and OSF Registries Stage 1 Open-Ended Registration (`zgh5m`, DOI `10.17605/OSF.IO/ZGH5M`, registered `2026-12-17T15:39Z`). Phase 4 Wave 1+2 blind calibration is tagged `v0.3.0`.
+- **Archival Provenance:** `v0.2.0` is archived on Zenodo (DOI: `10.5281/zenodo.25331629`), Software Heritage (`swh:1:rev:d1ad3c78d11c07aa1a7229283bd52a351e4c9284`, dir `swh:1:dir:fdb1833e6e610a77bb385f43eb476aabc65bc5e2`, visit `2026-12-17T14:07:45Z`), and OSF Registries Stage 1 Open-Ended Registration (`zgh5m`, DOI `10.17605/OSF.IO/ZGH5M`, registered `2026-12-17T15:39Z`). Phase 4 Wave 1+2 held-out oracle calibration is tagged `v0.3.0`.

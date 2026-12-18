@@ -18,7 +18,7 @@ We release an open-source, offline-first referee harness designed for a narrower
 ## 2. Frozen Evaluation Protocol
 All statistical rules are locked in `registry_v3.yaml` (SHA-256 `e1a3692e...`).
 
-- **Leak-free clustering & vocabulary:** Transitive connected components over document/findspot/citation stems and identical full-document sequences are constructed *before* Indus-matched prefix truncation (lengths 1–8, mean 3.74) or synthetic noise (0/25/50/75%). Exact-line collisions across partitions are dropped. Vocabularies are fitted strictly on the reference partition (`vocab_size` and `oov_rate` reported). Parsers extract only document/line IDs and surface `FORM` tokens; mutation tests confirm overwriting linguistic or editorial fields leaves outputs byte-identical.
+- **Leak-free clustering & vocabulary:** Transitive connected components over document/findspot/citation stems and identical full-document sequences are constructed *before* Indus-matched prefix truncation (lengths 1–8, mean 3.74) or reference-sequence random-token corruption (0/25/50/75%). Exact-line collisions across partitions are dropped. Vocabularies are fitted strictly on the reference partition (`vocab_size` and `oov_rate` reported). Parsers extract only document/line IDs and surface `FORM` tokens; mutation tests confirm overwriting linguistic or editorial fields leaves outputs byte-identical.
 - **Confirmatory decision rule (`supported` iff all four hold):**
   1. `G >= 32` independent evaluation groups (else fail-closed `inconclusive`, `insufficient_groups`).
   2. Group-clustered 95% BCa lower bound `> 0.25` bits/token (4,096 resamples, seed 42).
@@ -43,7 +43,7 @@ All statistical rules are locked in `registry_v3.yaml` (SHA-256 `e1a3692e...`).
 | `igcyr_v0_3_greek` | T2 / CC-BY-NC-4.0 | — | — | — | — | — | — | **preflight_blocked** |
 | `proto_elamite_cdli` | T2 / CC-BY-4.0 | — | — | — | — | — | — | **preflight_blocked** |
 
-- **Noise horizon (Blind Tier 2):** `ud_sanskrit_vedic` decays `1.8747` (`supported`, `E=118.80`) → `1.3721` (`inconclusive`, `E=22.19`) → `0.9658` (`inconclusive`, `E=6.33`) at 0/50/75% noise; `list_v1_2_latin` decays monotonically `2.9662` → `2.5388` → `2.2076` across 315 findspot groups (`supported` throughout due to high epigraphic formula redundancy).
+- **Reference-corruption horizon (Held-out Tier 2):** `ud_sanskrit_vedic` decays `1.8747` (`supported`, `E=118.80`) → `1.3721` (`inconclusive`, `E=22.19`) → `0.9658` (`inconclusive`, `E=6.33`) at 0/50/75% reference-sequence random-token corruption; `list_v1_2_latin` decays monotonically `2.9662` → `2.5388` → `2.2076` across 315 findspot groups (`supported` throughout due to high epigraphic formula redundancy).
 
 ## Limitations (Mandatory — Excluded from 4-Page Limit)
 1. Oracle calibration on known historical languages is not blind decipherment of an unknown script.
